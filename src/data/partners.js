@@ -17,6 +17,16 @@
 import { reachGoal } from '../lib/metrika';
 
 export const PARTNERS = {
+  /* direct: переход идёт прямо на партнёра, без /go/ на нашем сервере: для
+     этого сервиса в nginx ничего не заведено. Клики видны в Метрике
+     (цель partner_higgsfield) и в кабинете партнёрки. Ставим только на
+     английских страницах, рядом со ссылкой обязательна пометка о
+     вознаграждении (условие программы). Засчитывается только главная. */
+  higgsfield: {
+    name: 'Higgsfield',
+    url: 'https://higgsfield.ai?fpr=artem-85576c',
+    direct: true,
+  },
   syntx: {
     name: 'SYNTX',
     url: 'https://t.me/syntxaibot?start=aff_572494981',
@@ -63,8 +73,12 @@ const pageTag = () => {
  * PARTNERS - поменять её и там, иначе переход уйдёт на старую.
  * place: facts, row, side, text. Неизвестный id - пустая строка.
  */
-export const partnerUrl = (id, place = 'link') =>
-  PARTNERS[id] ? `/go/${id}?from=${encodeURIComponent(`${pageTag()}.${place}`)}` : '';
+export const partnerUrl = (id, place = 'link') => {
+  const p = PARTNERS[id];
+  if (!p) return '';
+  if (p.direct) return p.url;
+  return `/go/${id}?from=${encodeURIComponent(`${pageTag()}.${place}`)}`;
+};
 
 /** Тексты партнёрского блока под язык страницы. */
 export const partnerText = (id, locale) => {

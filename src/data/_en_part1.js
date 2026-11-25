@@ -67,7 +67,7 @@ const PART_1 = [
       { type: 'p', text: 'You upload the recording, confirm consent (HeyGen requires verbal consent - a phrase agreeing to the recording, which protects against creating twins of other people), and the service trains the model. This usually takes from 20 minutes to a few hours.' },
 
       { type: 'h2', text: 'Step 3. Clone your voice (optional, but powerful)' },
-      { type: 'p', text: 'HeyGen has built-in voice cloning, but for maximum realism many people pair it with **ElevenLabs** - the best voice-cloning service. You record a few minutes of clean speech, get a digital copy of your voice, and the avatar speaks in exactly your timbre - in any language.' },
+      { type: 'p', text: 'HeyGen has built-in voice cloning, but for maximum realism many people pair it with **ElevenLabs** - the best voice-cloning service. You record a few minutes of clean speech, get a digital copy of your voice, and the avatar speaks in exactly your timbre - in any language. ElevenLabs models are also available inside [Higgsfield](partner:higgsfield) (affiliate link: we earn a commission if you subscribe through it).' },
       { type: 'p', text: 'Without cloning, you can choose any of HeyGen\'s hundreds of ready-made voices - they also sound solid enough for most tasks.' },
 
       { type: 'h2', text: 'Step 4. Create your first video' },
