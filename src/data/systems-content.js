@@ -707,10 +707,10 @@ export const SERVICE_PAGES = {
       title: { ru: 'Сколько стоит', en: 'What it costs' },
       lead: { ru: 'Начинаем с аудита: за неделю понятно, что отдать агенту первым.', en: 'We start with an audit: within a week it is clear what to hand to an agent first.' },
       items: [
-        { t: { ru: 'Аудит процессов и карта автоматизации', en: 'Process audit and automation map' }, price: { ru: '25 000 ₽', en: '25 000 ₽' }, term: { ru: '3-5 рабочих дней', en: '3-5 working days' } },
-        { t: { ru: 'AI-ассистент для заявок', en: 'AI assistant for inquiries' }, price: { ru: 'от 150 000 ₽', en: 'from 150 000 ₽' }, term: { ru: 'от 2 недель', en: 'from 2 weeks' } },
-        { t: { ru: 'Сопровождение и доработка', en: 'Support and improvements' }, price: { ru: 'от 30 000 ₽ в месяц', en: 'from 30 000 ₽ per month' }, term: { ru: 'зависит от числа систем', en: 'depends on the number of systems' } },
-        { t: { ru: 'Комплексное внедрение', en: 'Full implementation' }, price: { ru: 'от 400 000 ₽', en: 'from 400 000 ₽' }, term: { ru: 'по смете после аудита', en: 'estimated after the audit' } },
+        { t: { ru: 'Аудит процессов и карта автоматизации', en: 'Process audit and automation map' }, price: { ru: '25 000 ₽', en: '$300' }, term: { ru: '3-5 рабочих дней', en: '3-5 working days' } },
+        { t: { ru: 'AI-ассистент для заявок', en: 'AI assistant for inquiries' }, price: { ru: 'от 150 000 ₽', en: 'from $1,800' }, term: { ru: 'от 2 недель', en: 'from 2 weeks' } },
+        { t: { ru: 'Сопровождение и доработка', en: 'Support and improvements' }, price: { ru: 'от 30 000 ₽ в месяц', en: 'from $370 per month' }, term: { ru: 'зависит от числа систем', en: 'depends on the number of systems' } },
+        { t: { ru: 'Комплексное внедрение', en: 'Full implementation' }, price: { ru: 'от 400 000 ₽', en: 'from $4,900' }, term: { ru: 'по смете после аудита', en: 'estimated after the audit' } },
       ],
     },
     steps: {
@@ -840,15 +840,17 @@ export const SERVICE_PAGES = {
         { caseId: 'eastride', image: '/case-media/eastride-home.jpg', imageAlt: { ru: 'Главная страница EastRide: платформа аренды байков, которую обслуживают автоматизации', en: 'EastRide home page: a bike rental platform run by automations' }, note: { ru: 'Заявки партнёрам, публикации и уведомления идут без операторов.', en: 'Partner inquiries, publications and notifications run without operators.' } },
       ],
     },
-    // Цены - только из public/pricing.md (с 02.09.2026)
+    // Цены - только из public/pricing.md (с 02.09.2026). Английская версия в
+    // долларах по курсу ЦБ на 25.11.2026 (82,1664 ₽), округление до $10 ниже
+    // тысячи и до $100 выше (решение Артема 25.11.2026)
     prices: {
       title: { ru: 'Сколько стоит', en: 'What it costs' },
       lead: { ru: 'Начинаем с аудита: за неделю понятно, что автоматизировать первым.', en: 'We start with an audit: within a week it is clear what to automate first.' },
       items: [
-        { t: { ru: 'Аудит процессов и карта автоматизации', en: 'Process audit and automation map' }, price: { ru: '25 000 ₽', en: '25 000 ₽' }, term: { ru: '3-5 рабочих дней', en: '3-5 working days' } },
-        { t: { ru: 'Автоматизация бизнес-процессов', en: 'Business process automation' }, price: { ru: 'от 100 000 ₽', en: 'from 100 000 ₽' }, term: { ru: 'зависит от числа процессов', en: 'depends on the number of processes' } },
-        { t: { ru: 'Сопровождение и доработка', en: 'Support and improvements' }, price: { ru: 'от 30 000 ₽ в месяц', en: 'from 30 000 ₽ per month' }, term: { ru: 'зависит от числа систем', en: 'depends on the number of systems' } },
-        { t: { ru: 'Комплексное внедрение', en: 'Full implementation' }, price: { ru: 'от 400 000 ₽', en: 'from 400 000 ₽' }, term: { ru: 'по смете после аудита', en: 'estimated after the audit' } },
+        { t: { ru: 'Аудит процессов и карта автоматизации', en: 'Process audit and automation map' }, price: { ru: '25 000 ₽', en: '$300' }, term: { ru: '3-5 рабочих дней', en: '3-5 working days' } },
+        { t: { ru: 'Автоматизация бизнес-процессов', en: 'Business process automation' }, price: { ru: 'от 100 000 ₽', en: 'from $1,200' }, term: { ru: 'зависит от числа процессов', en: 'depends on the number of processes' } },
+        { t: { ru: 'Сопровождение и доработка', en: 'Support and improvements' }, price: { ru: 'от 30 000 ₽ в месяц', en: 'from $370 per month' }, term: { ru: 'зависит от числа систем', en: 'depends on the number of systems' } },
+        { t: { ru: 'Комплексное внедрение', en: 'Full implementation' }, price: { ru: 'от 400 000 ₽', en: 'from $4,900' }, term: { ru: 'по смете после аудита', en: 'estimated after the audit' } },
       ],
     },
     steps: {
