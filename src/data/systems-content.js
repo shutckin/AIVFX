@@ -656,7 +656,8 @@ export const SERVICE_PAGES = {
       primary: { ru: 'Обсудить задачу', en: 'Discuss your case' },
       secondary: { ru: 'Смотреть примеры', en: 'See examples' },
     },
-    heroTools: { ru: 'Telegram, WhatsApp, сайт · Notion, Битрикс24, amoCRM · n8n', en: 'Telegram, WhatsApp, website · Notion, Bitrix24, amoCRM · n8n' },
+    // Английская версия без российских сервисов (решение Артема 25.11.2026)
+    heroTools: { ru: 'Telegram, WhatsApp, сайт · Notion, Битрикс24, amoCRM · n8n', en: 'Telegram, WhatsApp, website · HubSpot, Pipedrive, Notion · n8n' },
     pains: {
       title: { ru: 'Когда нужен агент, а не бот', en: 'When you need an agent, not a bot' },
       lead: { ru: 'Бот отвечает на вопросы. Агент нужен, когда после ответа ещё надо что-то сделать.', en: 'A bot answers questions. You need an agent when something still has to be done after the answer.' },
@@ -954,8 +955,8 @@ export const CASES_SYS = {
       // ассистента и страниц услуг.
       title: { ru: 'EastRide', en: 'EastRide' },
       summary: {
-        ru: 'Маркетплейс аренды байков и мото-туров по Азии без штата операторов: заявки, партнёры, контент и соцсети на автоматике.',
-        en: 'A bike-rental and moto-tour marketplace across Asia with no operator staff: inquiries, partners, content and social media run on automation.',
+        ru: 'Каталог аренды байков, машин и мото-туров во Вьетнаме, Таиланде и Индонезии без штата операторов: заявки, прокаты, контент и соцсети на автоматике.',
+        en: 'A catalog of bike, car and moto-tour rentals in Vietnam, Thailand and Indonesia with no operator staff: inquiries, rental shops, content and social media run on automation.',
       },
       link: 'https://eastride.cc',
       shot: {
@@ -966,8 +967,8 @@ export const CASES_SYS = {
         },
       },
       problem: {
-        ru: 'Запустить маркетплейс аренды байков и мото-туров по Азии командой без штата: сотни карточек техники, партнёры в 13 городах, заявки, контент и соцсети - всё требовало бы отдела операторов.',
-        en: 'Launch a bike-rental and moto-tour marketplace across Asia without hiring a staff: hundreds of vehicle listings, partners in 13 cities, inquiries, content and social media - all of it would normally take a team of operators.',
+        ru: 'Запустить каталог аренды байков, машин и мото-туров по Азии командой без штата: 329 прокатов и 182 тур-оператора в трёх странах, тысячи предложений аренды, заявки, контент и соцсети - всё требовало бы отдела операторов.',
+        en: 'Launch a catalog of bike, car and moto-tour rentals across Asia without hiring a staff: 329 rental shops and 182 tour operators in three countries, thousands of rental offers, inquiries, content and social media - all of it would normally take a team of operators.',
       },
       solution: {
         ru: 'Построили всю инфраструктуру AI-инструментами: платформа eastride.cc, партнёрский Telegram-бот с кабинетом, CRM-контур, мгновенные уведомления о заявках, автогенерация и автопубликация контента по расписанию, SEO-автоматика.',
@@ -975,9 +976,12 @@ export const CASES_SYS = {
       },
       metrics: [
         // s - короткая подпись для главной, l - полная для страниц услуг
-        { v: '180+', l: { ru: 'байков в каталоге', en: 'bikes in the catalog' }, s: { ru: 'байков', en: 'bikes' } },
-        { v: '13', l: { ru: 'городов Азии', en: 'cities across Asia' }, s: { ru: 'городов', en: 'cities' } },
-        { v: '24/7', l: { ru: 'работа без операторов', en: 'runs without operators' }, s: { ru: 'без операторов', en: 'no operators' } },
+        // Цифры каталога на 25.11.2026: посчитаны по боевой базе и коду
+        // eastride.cc той же логикой, что у сайта (src/lib/stats.ts и
+        // страницы /bikes, /cars). Модели, а не штуки техники.
+        { v: '28', l: { ru: 'городов в трёх странах', en: 'cities in three countries' }, s: { ru: 'городов', en: 'cities' } },
+        { v: '225', l: { ru: 'моделей байков в каталоге', en: 'bike models in the catalog' }, s: { ru: 'моделей байков', en: 'bike models' } },
+        { v: '129', l: { ru: 'моделей авто в аренде', en: 'car models for rent' }, s: { ru: 'моделей авто', en: 'car models' } },
       ],
     },
     {
