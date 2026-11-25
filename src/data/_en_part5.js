@@ -243,7 +243,7 @@ const PART_5 = [
         '**For the second week, work as usual.** Morning replies, nothing changed.',
         '**Compare the two weeks on one figure:** the share of inquiries that reached a conversation. Not sales - the sample is too small and randomness will distort it.',
       ]},
-      { type: 'p', text: 'If the difference is noticeable, you have just measured the benefit of automation on your own customers rather than on someone else promises. If there is no difference, you have saved hundreds of thousands of roubles and know to look for the cause elsewhere.' },
+      { type: 'p', text: 'If the difference is noticeable, you have just measured the benefit of automation on your own customers rather than on someone else promises. If there is no difference, you have saved thousands of dollars and know to look for the cause elsewhere.' },
 
       { type: 'h2', text: 'A full worked example' },
       { type: 'p', text: 'So the formula does not stay abstract, here it is on an imaginary workshop. The numbers are invented for the example; substitute your own.' },
@@ -252,9 +252,9 @@ const PART_5 = [
         'Daytime ones reach a conversation in 80 cases out of 100, night-time ones in 45. The gap: 35 per cent.',
         'So about 21 inquiries a month are lost.',
         'One in four conversations becomes a deal: about 5 deals.',
-        'Profit per deal 8 thousand roubles.',
+        'Profit per deal $100.',
       ]},
-      { type: 'p', text: 'That is around 40 thousand roubles a month, nearly half a million a year. At those numbers an assistant for 200 thousand pays back in five months. At a tenth of the volume it never pays back - and that is equally useful to learn before signing.' },
+      { type: 'p', text: 'That is around $500 a month, about $6,000 a year. At those numbers an assistant for $2,500 pays back in five months. At a tenth of the volume it never pays back - and that is equally useful to learn before signing.' },
 
       { type: 'h2', text: 'What people usually try, and what actually works' },
       { type: 'h3', text: 'Managers on evening duty' },
@@ -343,7 +343,7 @@ const PART_5 = [
       ]},
       { type: 'h3', text: 'Where it breaks' },
       { type: 'p', text: 'On any question you did not anticipate. And anticipating everything is impossible: real people phrase things in endlessly varied ways. The second problem is sprawl. A script with forty branches becomes unmaintainable: six months later nobody remembers why a branch says what it says, and edits start breaking neighbouring ones.' },
-      { type: 'p', text: 'Price from published rates: roughly from 30 thousand roubles for a simple version, from 90 thousand for a bot with sales logic. Running costs are near zero.' },
+      { type: 'p', text: 'Price from published rates: roughly from $370 for a simple version, from $1,100 for a bot with sales logic. Running costs are near zero.' },
 
       { type: 'h2', text: 'An assistant on a language model: understands and composes' },
       { type: 'p', text: 'Here there is a real language model inside. It understands a question asked in any form and composes an answer rather than picking one. The customer asking about Sunday gets a proper reply.' },
