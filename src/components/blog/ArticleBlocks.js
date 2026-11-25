@@ -20,8 +20,9 @@ export const renderRich = (text, locale) => {
     if (!link) return <React.Fragment key={i}>{part}</React.Fragment>;
     const [, label, href] = link;
     if (href.startsWith('partner:')) {
-      const id = href.slice(8);
-      const url = partnerUrl(id, 'text');
+      // partner:plati/search/suno -> сервис plati, страница search/suno
+      const [id, ...path] = href.slice(8).split('/');
+      const url = partnerUrl(id, 'text', path.join('/'));
       if (!url) return <React.Fragment key={i}>{label}</React.Fragment>;
       return (
         <a key={i} href={url} className="art-link" target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackPartnerClick(id)}>

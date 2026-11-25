@@ -17,6 +17,42 @@
 import { reachGoal } from '../lib/metrika';
 
 export const PARTNERS = {
+  /* direct: переход идёт прямо на партнёра, без /go/ на нашем сервере: для
+     этого сервиса в nginx ничего не заведено. Клики видны в Метрике
+     (цель partner_higgsfield) и в кабинете партнёрки. Ставим только на
+     английских страницах, рядом со ссылкой обязательна пометка о
+     вознаграждении. Засчитывается только главная. */
+  higgsfield: {
+    name: 'Higgsfield',
+    url: 'https://higgsfield.ai?fpr=artem-85576c',
+    direct: true,
+  },
+  /* Magnific и Synthesia: те же правила, что у Higgsfield. */
+  magnific: {
+    name: 'Magnific',
+    url: 'https://referral.magnific.com/mzZK7Q1',
+    direct: true,
+  },
+  synthesia: {
+    name: 'Synthesia',
+    url: 'https://www.synthesia.io/?via=artem',
+    direct: true,
+  },
+  /* GGSel и Plati: маркетплейсы-посредники, ставим в русских статьях вместо
+     обычных ссылок. GGSel ведёт на главную: другой страницы у потока нет.
+     У Plati метка партнёра добавляется к любой странице, поэтому в статье
+     можно писать partner:plati/search/suno. */
+  ggsel: {
+    name: 'GGSel',
+    url: 'https://gglead.org/ggsel3/?flow=22860',
+    direct: true,
+  },
+  plati: {
+    name: 'Plati.market',
+    url: 'https://plati.market/?ai=1487209',
+    direct: true,
+    deep: (path) => `https://plati.market/${path}?ai=1487209`,
+  },
   syntx: {
     name: 'SYNTX',
     url: 'https://t.me/syntxaibot?start=aff_572494981',
@@ -63,8 +99,13 @@ const pageTag = () => {
  * PARTNERS - поменять её и там, иначе переход уйдёт на старую.
  * place: facts, row, side, text. Неизвестный id - пустая строка.
  */
-export const partnerUrl = (id, place = 'link') =>
-  PARTNERS[id] ? `/go/${id}?from=${encodeURIComponent(`${pageTag()}.${place}`)}` : '';
+export const partnerUrl = (id, place = 'link', path = '') => {
+  const p = PARTNERS[id];
+  if (!p) return '';
+  if (path && p.deep) return p.deep(path);
+  if (p.direct) return p.url;
+  return `/go/${id}?from=${encodeURIComponent(`${pageTag()}.${place}`)}`;
+};
 
 /** Тексты партнёрского блока под язык страницы. */
 export const partnerText = (id, locale) => {

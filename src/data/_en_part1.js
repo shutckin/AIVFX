@@ -30,7 +30,7 @@ const PART_1 = [
       { type: 'p', text: 'The three main players in the avatar market:' },
       { type: 'ul', items: [
         '**HeyGen** is the most versatile and popular. The best balance of quality, price, and features (translation with lip-sync, Avatar V, automation). Ideal for marketing and content.',
-        '**Synthesia** is the corporate standard for training videos and internal communications at large companies. More expensive, more "business-like."',
+        '**Synthesia** is the corporate standard for training videos and internal communications at large companies. More expensive, more "business-like." [Try Synthesia](partner:synthesia) (affiliate link: we earn a commission if you buy through it).',
         '**D-ID** is the cheapest way into talking avatars and embeddable agents. Facial motion is weaker than the leaders, but the barrier to entry is minimal.',
       ]},
       { type: 'p', text: 'For most tasks - from advertising to YouTube - we recommend starting with HeyGen. We will focus on it from here on.' },
@@ -67,7 +67,7 @@ const PART_1 = [
       { type: 'p', text: 'You upload the recording, confirm consent (HeyGen requires verbal consent - a phrase agreeing to the recording, which protects against creating twins of other people), and the service trains the model. This usually takes from 20 minutes to a few hours.' },
 
       { type: 'h2', text: 'Step 3. Clone your voice (optional, but powerful)' },
-      { type: 'p', text: 'HeyGen has built-in voice cloning, but for maximum realism many people pair it with **ElevenLabs** - the best voice-cloning service. You record a few minutes of clean speech, get a digital copy of your voice, and the avatar speaks in exactly your timbre - in any language.' },
+      { type: 'p', text: 'HeyGen has built-in voice cloning, but for maximum realism many people pair it with **ElevenLabs** - the best voice-cloning service. You record a few minutes of clean speech, get a digital copy of your voice, and the avatar speaks in exactly your timbre - in any language. ElevenLabs models are also available inside [Higgsfield](partner:higgsfield) (affiliate link: we earn a commission if you subscribe through it).' },
       { type: 'p', text: 'Without cloning, you can choose any of HeyGen\'s hundreds of ready-made voices - they also sound solid enough for most tasks.' },
 
       { type: 'h2', text: 'Step 4. Create your first video' },

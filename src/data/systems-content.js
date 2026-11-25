@@ -194,17 +194,17 @@ export const FLOW_SYS = {
 export const SERVICES_SYS = {
   head: {
     num: { ru: 'Услуги', en: 'Services' },
-    title: { ru: 'Три системы', en: 'Three systems' },
+    title: { ru: 'Четыре системы', en: 'Four systems' },
     titleIt: { ru: 'под задачи бизнеса', en: 'built for business tasks' },
     side: {
-      ru: 'Не каталог из десятков услуг - три направления, которые закрывают путь клиента от заявки до повторной продажи.',
-      en: 'Not a catalog of dozens of services - three directions that cover the customer journey from inquiry to repeat sale.',
+      ru: 'Не каталог из десятков услуг - четыре направления, которые закрывают путь клиента от заявки до повторной продажи.',
+      en: 'Not a catalog of dozens of services - four directions that cover the customer journey from inquiry to repeat sale.',
     },
     sideTitle: 'What we build',
     // Подзаголовок под заголовком секции (светлая тема, текст из макета)
     sub: {
-      ru: 'Три направления, которые закрывают путь клиента от заявки до повторной продажи.',
-      en: 'Three directions that cover the customer journey from inquiry to repeat sale.',
+      ru: 'Четыре направления, которые закрывают путь клиента от заявки до повторной продажи.',
+      en: 'Four directions that cover the customer journey from inquiry to repeat sale.',
     },
   },
   items: [
@@ -236,8 +236,21 @@ export const SERVICES_SYS = {
       chips: ['Website', 'WhatsApp', 'Telegram', 'Knowledge base', 'Internal'],
     },
     {
-      slug: 'business-process-automation',
+      slug: 'ai-agents',
       num: 'S/03',
+      image: '/systems/gen-agenty.jpg',
+      imagePos: '50% 45%',
+      imageAlt: { ru: 'Диспетчер службы доставки с кофе улыбается переписке в телефоне, за окном фургоны', en: 'A delivery dispatcher with a coffee smiles at a chat on her phone, vans outside the window' },
+      title: { ru: 'AI-агенты', en: 'AI agents' },
+      desc: {
+        ru: 'Не только отвечают, а доводят дело до конца: заводят заявку, пишут подрядчику, ждут ответа и зовут человека, когда нужно.',
+        en: 'Not just replies but finished tasks: they create the record, message the contractor, wait for the answer and call a human when needed.',
+      },
+      chips: ['Telegram', 'WhatsApp', 'CRM', 'Tools', 'Human handoff'],
+    },
+    {
+      slug: 'business-process-automation',
+      num: 'S/04',
       image: '/systems/hero-technician.jpg',
       imagePos: '36% 50%',
       imageAlt: { ru: 'Специалист работает за своим местом в лаборатории', en: 'A technician working at her bench in a lab' },
@@ -580,10 +593,10 @@ export const SERVICE_PAGES = {
     },
   },
   'ai-assistants': {
-    alsoSee: ['ai-sales-automation', 'ai-dlya-klinik', 'ai-dlya-nedvizhimosti', 'ai-dlya-avtoservisa'],
+    alsoSee: ['ai-agents', 'ai-dlya-klinik', 'ai-dlya-nedvizhimosti', 'ai-dlya-avtoservisa'],
     // Статьи блога по теме услуги. Список ручной: подбор по совпадению
     // слов дал бы соседство, а не пользу читателю.
-    readMore: ['chat-bot-ili-ai-assistent', 'skolko-stoit-ai-assistent', 'ai-assistent-i-crm'],
+    readMore: ['chat-bot-ili-ai-assistent', 'chto-takoe-ii-agent', 'skolko-stoit-ai-assistent', 'ai-assistent-i-crm'],
     kicker: { ru: 'Услуга / AI-ассистенты', en: 'Service / AI assistants' },
     // Фото справа от заголовка первого экрана (то же, что у карточки на главной)
     heroPhoto: { src: '/systems/gen-klinika.jpg', pos: '70% 45%', w: 1400, h: 1047, alt: { ru: 'Администратор клиники вечером у стойки, на экране открыт чат', en: 'A clinic receptionist at the front desk in the evening, a chat open on screen' } },
@@ -618,6 +631,99 @@ export const SERVICE_PAGES = {
         { t: { ru: 'Многоканальность', en: 'Multi-channel by design' }, d: { ru: 'Один ассистент - сайт, WhatsApp, Telegram, Instagram, внутренние чаты.', en: 'One assistant - website, WhatsApp, Telegram, Instagram, internal chats.' } },
         { t: { ru: 'Обучение на ваших данных', en: 'Trained on your data' }, d: { ru: 'Тон, сценарии и знания настраиваются под компанию и обновляются по мере роста.', en: 'Tone, scenarios and knowledge are tailored to the company and updated as it grows.' } },
       ],
+    },
+  },
+  // ── ИИ-агенты (с 25.11.2026) ─────────────────────────────────────────
+  //
+  // Агент отличается от ассистента тем, что не только отвечает, а сам
+  // делает шаги в чужих системах: CRM, календарь, таблица, мессенджеры
+  // подрядчиков. Примеры на странице только из живых систем студии
+  // (CASES_SYS), цены только из public/pricing.md. Отдельной строки
+  // «ИИ-агент» в прайсе нет, поэтому берём существующие (решение Артема
+  // 25.11.2026). Инструкции «как сделать самому» живут в блоге.
+  'ai-agents': {
+    alsoSee: ['ai-assistants', 'business-process-automation', 'ai-sales-automation', 'obuchenie-ii-dlya-biznesa'],
+    readMore: ['chto-takoe-ii-agent', 'kak-sozdat-ii-agenta-v-telegram', 'ii-agent-na-n8n', 'chat-bot-ili-ai-assistent'],
+    kicker: { ru: 'Услуга / ИИ-агенты', en: 'Service / AI agents' },
+    heroPhoto: { src: '/systems/gen-agenty.jpg', pos: '50% 45%', w: 1400, h: 1047, alt: { ru: 'Диспетчер службы доставки с кофе улыбается переписке в телефоне, за окном фургоны', en: 'A delivery dispatcher with a coffee smiles at a chat on her phone, vans outside the window' } },
+    title: { ru: 'ИИ-агенты, которые доводят дело до конца', en: 'AI agents that see the job through' },
+    seoTitle: { ru: 'Разработка ИИ-агентов для бизнеса: Telegram, WhatsApp, CRM', en: 'AI Agent Development for Business: Telegram, WhatsApp, CRM' },
+    sub: {
+      ru: 'Агент не только отвечает клиенту. Он сам заводит заявку в CRM, пишет подрядчику, ждёт ответа, напоминает и зовёт человека, когда без него нельзя.',
+      en: 'An agent does more than reply. It creates the record in your CRM, messages the contractor, waits for an answer, follows up and calls a human when it has to.',
+    },
+    heroActions: {
+      primary: { ru: 'Обсудить задачу', en: 'Discuss your case' },
+      secondary: { ru: 'Смотреть примеры', en: 'See examples' },
+    },
+    // Английская версия без российских сервисов (решение Артема 25.11.2026)
+    heroTools: { ru: 'Telegram, WhatsApp, сайт · Notion, Битрикс24, amoCRM · n8n', en: 'Telegram, WhatsApp, website · HubSpot, Pipedrive, Notion · n8n' },
+    pains: {
+      title: { ru: 'Когда нужен агент, а не бот', en: 'When you need an agent, not a bot' },
+      lead: { ru: 'Бот отвечает на вопросы. Агент нужен, когда после ответа ещё надо что-то сделать.', en: 'A bot answers questions. You need an agent when something still has to be done after the answer.' },
+      items: [
+        { ru: 'Между клиентом и подрядчиком всё время сидит человек и пересылает сообщения', en: 'A person sits between the client and the contractor forwarding messages all day' },
+        { ru: 'После ответа клиенту кто-то вручную заводит карточку, ставит задачу и напоминает', en: 'After replying, someone still creates the record, sets the task and sends reminders by hand' },
+        { ru: 'Заявки ждут утра, потому что ночью некому проверить наличие и цену', en: 'Requests wait until morning because no one is there to check availability and price' },
+        { ru: 'Готовый чат-бот упирается в кнопки и не понимает живых сообщений', en: 'An off-the-shelf chatbot is stuck with buttons and does not understand real messages' },
+      ],
+    },
+    proof: [
+      { ru: 'Клиент написал вечером', en: 'A client writes in the evening' },
+      { ru: 'Агент уточнил детали и завёл заявку', en: 'The agent clarifies details and creates the record' },
+      { ru: 'Написал подрядчику и дождался ответа', en: 'Messages the contractor and waits for the answer' },
+      { ru: 'Передал ответ клиенту', en: 'Passes the answer to the client' },
+      { ru: 'Непонятный случай - человеку', en: 'An unclear case goes to a human' },
+    ],
+    recipes: {
+      title: { ru: 'Что агент делает сам', en: 'What the agent does on its own' },
+      items: [
+        { cat: { ru: 'Заявки', en: 'Inquiries' }, when: { ru: 'Клиент написал в Telegram или WhatsApp', en: 'A client writes on Telegram or WhatsApp' }, then: [{ ru: 'уточняет задачу', en: 'clarifies the task' }, { ru: 'заводит карточку в CRM', en: 'creates a CRM record' }, { ru: 'передаёт человеку с выжимкой', en: 'hands over with a summary' }] },
+        {
+          cat: { ru: 'Посредник', en: 'Go-between' },
+          flow: [
+            // Порядок совпадает с then: t и s - подпись к шагу then[i]
+            { t: { ru: 'сразу', en: 'right away' }, s: { ru: 'нескольким сразу, со всеми деталями', en: 'to several at once, with all the details' } },
+            { t: { ru: 'если молчат', en: 'if silent' }, s: { ru: 'напомнит, при отказе напишет другим', en: 'follows up, asks others after a no' } },
+            { t: { ru: 'когда ответил', en: 'once answered' }, s: { ru: 'пересказ простыми словами', en: 'a plain-language summary' } },
+          ],
+          when: { ru: 'Клиенту нужен ответ от подрядчика', en: 'A client needs an answer from a contractor' }, then: [{ ru: 'пишет подрядчикам', en: 'messages the contractors' }, { ru: 'ждёт и напоминает', en: 'waits and follows up' }, { ru: 'возвращает ответ клиенту', en: 'returns the answer to the client' }] },
+        { cat: { ru: 'Запись', en: 'Booking' }, when: { ru: 'Клиент хочет на приём или встречу', en: 'A client wants an appointment' }, then: [{ ru: 'смотрит свободные окна', en: 'checks free slots' }, { ru: 'записывает', en: 'books it' }, { ru: 'напоминает накануне', en: 'reminds the day before' }] },
+        { cat: { ru: 'Команда', en: 'Team' }, when: { ru: 'Сотрудник спросил в рабочем чате', en: 'An employee asks in the team chat' }, then: [{ ru: 'находит ответ в регламентах', en: 'finds the answer in your docs' }, { ru: 'даёт ссылку на источник', en: 'links the source' }] },
+        { cat: { ru: 'Контроль', en: 'Follow-up' }, when: { ru: 'Заявка зависла без ответа', en: 'A request is stuck without a reply' }, then: [{ ru: 'находит её сам', en: 'finds it on its own' }, { ru: 'напоминает ответственному', en: 'reminds the owner' }, { ru: 'утром сводка руководителю', en: 'a morning summary to the manager' }] },
+        { cat: { ru: 'Почта', en: 'Email' }, when: { ru: 'Пришло письмо от клиента', en: 'A client email arrives' }, then: [{ ru: 'разбирает, о чём оно', en: 'works out what it is about' }, { ru: 'готовит черновик ответа', en: 'drafts a reply' }, { ru: 'отправляет после проверки человеком', en: 'sends it after a human check' }] },
+      ],
+    },
+    examples: {
+      title: { ru: 'Агенты, которые уже работают', en: 'Agents already at work' },
+      lead: { ru: 'Оба работают у нас самих каждый день.', en: 'Both run in our own business every day.' },
+      items: [
+        { caseId: 'own-crm', note: { ru: 'Агент отвечает в Telegram первым, заводит заявку в Notion и замолкает, как только заявку забрал человек.', en: 'The agent replies first on Telegram, creates the record in Notion and goes quiet as soon as a person takes over.' } },
+        { caseId: 'eastride', image: '/case-media/eastride-home.jpg', imageAlt: { ru: 'Главная страница EastRide: платформа аренды байков, где агент ведёт заявки', en: 'EastRide home page: a bike rental platform where an agent handles requests' }, note: { ru: 'ИИ-посредник передаёт заявку гостя прокатам в WhatsApp, пересказывает их ответы гостю в Telegram, а в непонятных случаях зовёт человека.', en: 'An AI go-between sends the guest request to rental shops on WhatsApp, relays their answers to the guest on Telegram and calls a human when things are unclear.' } },
+      ],
+    },
+    // Цены - только из public/pricing.md, строки взяты как есть
+    prices: {
+      title: { ru: 'Сколько стоит', en: 'What it costs' },
+      lead: { ru: 'Начинаем с аудита: за неделю понятно, что отдать агенту первым.', en: 'We start with an audit: within a week it is clear what to hand to an agent first.' },
+      items: [
+        { t: { ru: 'Аудит процессов и карта автоматизации', en: 'Process audit and automation map' }, price: { ru: '25 000 ₽', en: '$300' }, term: { ru: '3-5 рабочих дней', en: '3-5 working days' } },
+        { t: { ru: 'AI-ассистент для заявок', en: 'AI assistant for inquiries' }, price: { ru: 'от 150 000 ₽', en: 'from $1,800' }, term: { ru: 'от 2 недель', en: 'from 2 weeks' } },
+        { t: { ru: 'Сопровождение и доработка', en: 'Support and improvements' }, price: { ru: 'от 30 000 ₽ в месяц', en: 'from $370 per month' }, term: { ru: 'зависит от числа систем', en: 'depends on the number of systems' } },
+        { t: { ru: 'Комплексное внедрение', en: 'Full implementation' }, price: { ru: 'от 400 000 ₽', en: 'from $4,900' }, term: { ru: 'по смете после аудита', en: 'estimated after the audit' } },
+      ],
+    },
+    steps: {
+      title: { ru: 'Как запускаем агента', en: 'How we launch an agent' },
+      items: [
+        { t: { ru: 'Аудит', en: 'Audit' }, d: { ru: '3-5 дней. Где агент снимет больше всего ручной работы.', en: '3-5 days. Where an agent removes the most manual work.' } },
+        { t: { ru: 'Права и границы', en: 'Rights and limits' }, d: { ru: 'Что агент делает сам, что только с подтверждения, когда зовёт человека.', en: 'What the agent does alone, what needs approval, when it calls a human.' } },
+        { t: { ru: 'Сборка и прогоны', en: 'Build and test runs' }, d: { ru: 'Ваши каналы и CRM, прогон на реальных переписках.', en: 'Your channels and CRM, test runs on real conversations.' } },
+        { t: { ru: 'Запуск и присмотр', en: 'Launch and oversight' }, d: { ru: 'Понятный выключатель, журнал действий, правки по ходу.', en: 'A clear off switch, an action log, fixes along the way.' } },
+      ],
+    },
+    cta: {
+      title: { ru: 'Разберём, что отдать агенту?', en: 'Shall we see what to hand to an agent?' },
     },
   },
   'business-process-automation': {
@@ -734,15 +840,17 @@ export const SERVICE_PAGES = {
         { caseId: 'eastride', image: '/case-media/eastride-home.jpg', imageAlt: { ru: 'Главная страница EastRide: платформа аренды байков, которую обслуживают автоматизации', en: 'EastRide home page: a bike rental platform run by automations' }, note: { ru: 'Заявки партнёрам, публикации и уведомления идут без операторов.', en: 'Partner inquiries, publications and notifications run without operators.' } },
       ],
     },
-    // Цены - только из public/pricing.md (с 02.09.2026)
+    // Цены - только из public/pricing.md (с 02.09.2026). Английская версия в
+    // долларах по курсу ЦБ на 25.11.2026 (82,1664 ₽), округление до $10 ниже
+    // тысячи и до $100 выше (решение Артема 25.11.2026)
     prices: {
       title: { ru: 'Сколько стоит', en: 'What it costs' },
       lead: { ru: 'Начинаем с аудита: за неделю понятно, что автоматизировать первым.', en: 'We start with an audit: within a week it is clear what to automate first.' },
       items: [
-        { t: { ru: 'Аудит процессов и карта автоматизации', en: 'Process audit and automation map' }, price: { ru: '25 000 ₽', en: '25 000 ₽' }, term: { ru: '3-5 рабочих дней', en: '3-5 working days' } },
-        { t: { ru: 'Автоматизация бизнес-процессов', en: 'Business process automation' }, price: { ru: 'от 100 000 ₽', en: 'from 100 000 ₽' }, term: { ru: 'зависит от числа процессов', en: 'depends on the number of processes' } },
-        { t: { ru: 'Сопровождение и доработка', en: 'Support and improvements' }, price: { ru: 'от 30 000 ₽ в месяц', en: 'from 30 000 ₽ per month' }, term: { ru: 'зависит от числа систем', en: 'depends on the number of systems' } },
-        { t: { ru: 'Комплексное внедрение', en: 'Full implementation' }, price: { ru: 'от 400 000 ₽', en: 'from 400 000 ₽' }, term: { ru: 'по смете после аудита', en: 'estimated after the audit' } },
+        { t: { ru: 'Аудит процессов и карта автоматизации', en: 'Process audit and automation map' }, price: { ru: '25 000 ₽', en: '$300' }, term: { ru: '3-5 рабочих дней', en: '3-5 working days' } },
+        { t: { ru: 'Автоматизация бизнес-процессов', en: 'Business process automation' }, price: { ru: 'от 100 000 ₽', en: 'from $1,200' }, term: { ru: 'зависит от числа процессов', en: 'depends on the number of processes' } },
+        { t: { ru: 'Сопровождение и доработка', en: 'Support and improvements' }, price: { ru: 'от 30 000 ₽ в месяц', en: 'from $370 per month' }, term: { ru: 'зависит от числа систем', en: 'depends on the number of systems' } },
+        { t: { ru: 'Комплексное внедрение', en: 'Full implementation' }, price: { ru: 'от 400 000 ₽', en: 'from $4,900' }, term: { ru: 'по смете после аудита', en: 'estimated after the audit' } },
       ],
     },
     steps: {
@@ -849,8 +957,8 @@ export const CASES_SYS = {
       // ассистента и страниц услуг.
       title: { ru: 'EastRide', en: 'EastRide' },
       summary: {
-        ru: 'Маркетплейс аренды байков и мото-туров по Азии без штата операторов: заявки, партнёры, контент и соцсети на автоматике.',
-        en: 'A bike-rental and moto-tour marketplace across Asia with no operator staff: inquiries, partners, content and social media run on automation.',
+        ru: 'Каталог аренды байков, машин и мото-туров во Вьетнаме, Таиланде и Индонезии без штата операторов: заявки, прокаты, контент и соцсети на автоматике.',
+        en: 'A catalog of bike, car and moto-tour rentals in Vietnam, Thailand and Indonesia with no operator staff: inquiries, rental shops, content and social media run on automation.',
       },
       link: 'https://eastride.cc',
       shot: {
@@ -861,8 +969,8 @@ export const CASES_SYS = {
         },
       },
       problem: {
-        ru: 'Запустить маркетплейс аренды байков и мото-туров по Азии командой без штата: сотни карточек техники, партнёры в 13 городах, заявки, контент и соцсети - всё требовало бы отдела операторов.',
-        en: 'Launch a bike-rental and moto-tour marketplace across Asia without hiring a staff: hundreds of vehicle listings, partners in 13 cities, inquiries, content and social media - all of it would normally take a team of operators.',
+        ru: 'Запустить каталог аренды байков, машин и мото-туров по Азии командой без штата: 329 прокатов и 182 тур-оператора в трёх странах, тысячи предложений аренды, заявки, контент и соцсети - всё требовало бы отдела операторов.',
+        en: 'Launch a catalog of bike, car and moto-tour rentals across Asia without hiring a staff: 329 rental shops and 182 tour operators in three countries, thousands of rental offers, inquiries, content and social media - all of it would normally take a team of operators.',
       },
       solution: {
         ru: 'Построили всю инфраструктуру AI-инструментами: платформа eastride.cc, партнёрский Telegram-бот с кабинетом, CRM-контур, мгновенные уведомления о заявках, автогенерация и автопубликация контента по расписанию, SEO-автоматика.',
@@ -870,9 +978,12 @@ export const CASES_SYS = {
       },
       metrics: [
         // s - короткая подпись для главной, l - полная для страниц услуг
-        { v: '180+', l: { ru: 'байков в каталоге', en: 'bikes in the catalog' }, s: { ru: 'байков', en: 'bikes' } },
-        { v: '13', l: { ru: 'городов Азии', en: 'cities across Asia' }, s: { ru: 'городов', en: 'cities' } },
-        { v: '24/7', l: { ru: 'работа без операторов', en: 'runs without operators' }, s: { ru: 'без операторов', en: 'no operators' } },
+        // Цифры каталога на 25.11.2026: посчитаны по боевой базе и коду
+        // eastride.cc той же логикой, что у сайта (src/lib/stats.ts и
+        // страницы /bikes, /cars). Модели, а не штуки техники.
+        { v: '28', l: { ru: 'городов в трёх странах', en: 'cities in three countries' }, s: { ru: 'городов', en: 'cities' } },
+        { v: '225', l: { ru: 'моделей байков в каталоге', en: 'bike models in the catalog' }, s: { ru: 'моделей байков', en: 'bike models' } },
+        { v: '129', l: { ru: 'моделей авто в аренде', en: 'car models for rent' }, s: { ru: 'моделей авто', en: 'car models' } },
       ],
     },
     {
@@ -1191,6 +1302,7 @@ export const FOOTER_SYS = {
   services: [
     { slug: 'ai-sales-automation', label: { ru: 'AI для заявок и продаж', en: 'AI for leads & sales' } },
     { slug: 'ai-assistants', label: { ru: 'AI-ассистенты', en: 'AI assistants' } },
+    { slug: 'ai-agents', label: { ru: 'AI-агенты', en: 'AI agents' } },
     { slug: 'business-process-automation', label: { ru: 'Автоматизация процессов', en: 'Process automation' } },
   ],
   videoLink: { ru: 'AI-видеопродакшн', en: 'AI video production' },

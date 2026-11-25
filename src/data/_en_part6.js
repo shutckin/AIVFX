@@ -50,7 +50,7 @@ const PART_6 = [
       ]},
 
       { type: 'h2', text: 'What it costs in time and credits' },
-      { type: 'p', text: 'Every seller has its own prices; as of 2 November 2026 they are collected in [the Seedance 2.5 pricing and unlimited article](/blog/seedance-besplatno/). Consumption matters more than the price list: credits are spent in proportion to length and resolution. At Higgsfield, for example, an 8-second clip costs 56 credits at 720p and 128 at 1080p (Higgsfield blog, 20.10.2026), so one step up in resolution more than doubles the price.' },
+      { type: 'p', text: 'Every seller has its own prices; as of 2 November 2026 they are collected in [the Seedance 2.5 pricing and unlimited article](/blog/seedance-besplatno/). Consumption matters more than the price list: credits are spent in proportion to length and resolution. At Higgsfield, for example, an 8-second clip costs 56 credits at 720p and 128 at 1080p (Higgsfield blog, 20.10.2026), so one step up in resolution more than doubles the price. [Try Higgsfield](partner:higgsfield) (affiliate link: we earn a commission if you buy through it).' },
       { type: 'p', text: 'Hence a practical rule: run drafts short and at 480p or 720p, and turn on length and 1080p only for the final take once the scene is approved. It sounds obvious, and it is exactly where people run out of credits in the first week.' },
 
       { type: 'h2', text: 'How to start if you have not used it before' },
@@ -115,7 +115,7 @@ const PART_6 = [
 
       { type: 'h2', text: 'Higgsfield: a video aggregator with a cinematic layer' },
       { type: 'p', text: 'It gathers around fifteen video models under one subscription: Veo, Kling, Seedance, MiniMax and others. But the real difference is not the list - it is the proprietary layer built on top of other people models: camera movement presets, character consistency tools, ready-made cinematic techniques.' },
-      { type: 'p', text: 'So it is not a shop window for other companies models but a working tool for people making video. By autumn 2026 the platform reported more than thirty million users and a valuation of 5.4 billion dollars after the August funding round - notable figures for a product a couple of years old.' },
+      { type: 'p', text: 'So it is not a shop window for other companies models but a working tool for people making video. By autumn 2026 the platform reported more than thirty million users and a valuation of 5.4 billion dollars after the August funding round - notable figures for a product a couple of years old. [Try Higgsfield](partner:higgsfield) (affiliate link: we earn a commission if you buy through it).' },
       { type: 'ul', items: [
         '**Who it suits:** people producing clips rather than experimenting. Ads, music videos, short formats.',
         '**Strength:** presets and camera control the raw models do not have. They save hours of hunting for the right phrasing.',
