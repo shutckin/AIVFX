@@ -4,7 +4,7 @@ import { SERVICES_SYS } from '../data/systems-content';
 import { useLocale, pick, localizedHref } from '../i18n';
 import './services-systems.css';
 
-// Секция «Услуги»: три белые карточки-направления (светлая тема).
+// Секция «Услуги»: четыре белые карточки-направления (светлая тема).
 // Сверху фото, ниже серый номер, название, короткое описание и синяя
 // ссылка «Подробнее →». Вся карточка - обычная ссылка на /services/<slug>/
 // (полная перезагрузка, prerender).
@@ -43,7 +43,7 @@ const ServicesSystems = () => {
                 </span>
               )}
               <span className="ss-body">
-                {/* Номер считаем по порядку: 01, 02, 03 */}
+                {/* Номер считаем по порядку: 01, 02, 03, 04 */}
                 <span className="ss-num">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="ss-title">{pick(L, item.title)}</h3>
                 <p className="ss-desc">{pick(L, item.desc)}</p>
