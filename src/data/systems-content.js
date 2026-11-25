@@ -240,7 +240,7 @@ export const SERVICES_SYS = {
       num: 'S/03',
       image: '/systems/gen-agenty.jpg',
       imagePos: '50% 45%',
-      imageAlt: { ru: 'Диспетчер транспортной компании с чаем улыбается переписке в телефоне, за окном грузовики', en: 'A freight dispatcher with a cup of tea smiles at a chat on her phone, trucks outside the window' },
+      imageAlt: { ru: 'Диспетчер службы доставки с кофе улыбается переписке в телефоне, за окном фургоны', en: 'A delivery dispatcher with a coffee smiles at a chat on her phone, vans outside the window' },
       title: { ru: 'AI-агенты', en: 'AI agents' },
       desc: {
         ru: 'Не только отвечают, а доводят дело до конца: заводят заявку, пишут подрядчику, ждут ответа и зовут человека, когда нужно.',
@@ -643,9 +643,9 @@ export const SERVICE_PAGES = {
   // 25.11.2026). Инструкции «как сделать самому» живут в блоге.
   'ai-agents': {
     alsoSee: ['ai-assistants', 'business-process-automation', 'ai-sales-automation', 'obuchenie-ii-dlya-biznesa'],
-    readMore: ['chto-takoe-ii-agent', 'kak-sozdat-ii-agenta-v-telegram', 'ii-agent-bez-koda', 'chat-bot-ili-ai-assistent'],
+    readMore: ['chto-takoe-ii-agent', 'kak-sozdat-ii-agenta-v-telegram', 'ii-agent-na-n8n', 'chat-bot-ili-ai-assistent'],
     kicker: { ru: 'Услуга / ИИ-агенты', en: 'Service / AI agents' },
-    heroPhoto: { src: '/systems/gen-agenty.jpg', pos: '50% 45%', w: 1400, h: 1047, alt: { ru: 'Диспетчер транспортной компании с чаем улыбается переписке в телефоне, за окном грузовики', en: 'A freight dispatcher with a cup of tea smiles at a chat on her phone, trucks outside the window' } },
+    heroPhoto: { src: '/systems/gen-agenty.jpg', pos: '50% 45%', w: 1400, h: 1047, alt: { ru: 'Диспетчер службы доставки с кофе улыбается переписке в телефоне, за окном фургоны', en: 'A delivery dispatcher with a coffee smiles at a chat on her phone, vans outside the window' } },
     title: { ru: 'ИИ-агенты, которые доводят дело до конца', en: 'AI agents that see the job through' },
     seoTitle: { ru: 'Разработка ИИ-агентов для бизнеса: Telegram, WhatsApp, CRM', en: 'AI Agent Development for Business: Telegram, WhatsApp, CRM' },
     sub: {
