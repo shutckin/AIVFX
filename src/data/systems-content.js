@@ -593,7 +593,7 @@ export const SERVICE_PAGES = {
     },
   },
   'ai-assistants': {
-    alsoSee: ['ai-agents', 'ai-sales-automation', 'ai-dlya-klinik', 'ai-dlya-nedvizhimosti'],
+    alsoSee: ['ai-agents', 'ai-dlya-klinik', 'ai-dlya-nedvizhimosti', 'ai-dlya-avtoservisa'],
     // Статьи блога по теме услуги. Список ручной: подбор по совпадению
     // слов дал бы соседство, а не пользу читателю.
     readMore: ['chat-bot-ili-ai-assistent', 'chto-takoe-ii-agent', 'skolko-stoit-ai-assistent', 'ai-assistent-i-crm'],
@@ -682,11 +682,11 @@ export const SERVICE_PAGES = {
           cat: { ru: 'Посредник', en: 'Go-between' },
           flow: [
             // Порядок совпадает с then: t и s - подпись к шагу then[i]
-            { t: { ru: 'сразу', en: 'right away' }, s: { ru: 'заявка со всеми деталями', en: 'the request with all the details' } },
-            { t: { ru: 'если тишина', en: 'if silent' }, s: { ru: 'потом пишет следующему', en: 'then tries the next one' } },
+            { t: { ru: 'сразу', en: 'right away' }, s: { ru: 'нескольким сразу, со всеми деталями', en: 'to several at once, with all the details' } },
+            { t: { ru: 'если тишина', en: 'if silent' }, s: { ru: 'после отказа пишет другим', en: 'after a no, asks others' } },
             { t: { ru: 'когда ответил', en: 'once answered' }, s: { ru: 'пересказ простыми словами', en: 'a plain-language summary' } },
           ],
-          when: { ru: 'Клиенту нужен ответ от подрядчика', en: 'A client needs an answer from a contractor' }, then: [{ ru: 'пишет подрядчику', en: 'messages the contractor' }, { ru: 'ждёт и напоминает', en: 'waits and follows up' }, { ru: 'возвращает ответ клиенту', en: 'returns the answer to the client' }] },
+          when: { ru: 'Клиенту нужен ответ от подрядчика', en: 'A client needs an answer from a contractor' }, then: [{ ru: 'пишет подрядчикам', en: 'messages the contractors' }, { ru: 'ждёт и напоминает', en: 'waits and follows up' }, { ru: 'возвращает ответ клиенту', en: 'returns the answer to the client' }] },
         { cat: { ru: 'Запись', en: 'Booking' }, when: { ru: 'Клиент хочет на приём или встречу', en: 'A client wants an appointment' }, then: [{ ru: 'смотрит свободные окна', en: 'checks free slots' }, { ru: 'записывает', en: 'books it' }, { ru: 'напоминает накануне', en: 'reminds the day before' }] },
         { cat: { ru: 'Команда', en: 'Team' }, when: { ru: 'Сотрудник спросил в рабочем чате', en: 'An employee asks in the team chat' }, then: [{ ru: 'находит ответ в регламентах', en: 'finds the answer in your docs' }, { ru: 'даёт ссылку на источник', en: 'links the source' }] },
         { cat: { ru: 'Контроль', en: 'Follow-up' }, when: { ru: 'Заявка зависла без ответа', en: 'A request is stuck without a reply' }, then: [{ ru: 'находит её сам', en: 'finds it on its own' }, { ru: 'напоминает ответственному', en: 'reminds the owner' }, { ru: 'утром сводка руководителю', en: 'a morning summary to the manager' }] },
@@ -695,7 +695,7 @@ export const SERVICE_PAGES = {
     },
     examples: {
       title: { ru: 'Агенты, которые уже работают', en: 'Agents already at work' },
-      lead: { ru: 'Сначала строим для себя, потом для клиентов.', en: 'We build it for ourselves first, then for clients.' },
+      lead: { ru: 'Оба работают у нас самих каждый день.', en: 'Both run in our own business every day.' },
       items: [
         { caseId: 'own-crm', note: { ru: 'Агент отвечает в Telegram первым, заводит заявку в Notion и замолкает, как только заявку забрал человек.', en: 'The agent replies first on Telegram, creates the record in Notion and goes quiet as soon as a person takes over.' } },
         { caseId: 'eastride', image: '/case-media/eastride-home.jpg', imageAlt: { ru: 'Главная страница EastRide: платформа аренды байков, где агент ведёт заявки', en: 'EastRide home page: a bike rental platform where an agent handles requests' }, note: { ru: 'ИИ-посредник передаёт заявку гостя прокатам в WhatsApp, пересказывает их ответы гостю в Telegram, а в непонятных случаях зовёт человека.', en: 'An AI go-between sends the guest request to rental shops on WhatsApp, relays their answers to the guest on Telegram and calls a human when things are unclear.' } },
@@ -704,7 +704,7 @@ export const SERVICE_PAGES = {
     // Цены - только из public/pricing.md, строки взяты как есть
     prices: {
       title: { ru: 'Сколько стоит', en: 'What it costs' },
-      lead: { ru: 'Начинаем с аудита: за неделю понятно, где агент окупится первым.', en: 'We start with an audit: within a week it is clear where an agent pays off first.' },
+      lead: { ru: 'Начинаем с аудита: за неделю понятно, что отдать агенту первым.', en: 'We start with an audit: within a week it is clear what to hand to an agent first.' },
       items: [
         { t: { ru: 'Аудит процессов и карта автоматизации', en: 'Process audit and automation map' }, price: { ru: '25 000 ₽', en: '25 000 ₽' }, term: { ru: '3-5 рабочих дней', en: '3-5 working days' } },
         { t: { ru: 'AI-ассистент для заявок', en: 'AI assistant for inquiries' }, price: { ru: 'от 150 000 ₽', en: 'from 150 000 ₽' }, term: { ru: 'от 2 недель', en: 'from 2 weeks' } },
@@ -718,7 +718,7 @@ export const SERVICE_PAGES = {
         { t: { ru: 'Аудит', en: 'Audit' }, d: { ru: '3-5 дней. Где агент снимет больше всего ручной работы.', en: '3-5 days. Where an agent removes the most manual work.' } },
         { t: { ru: 'Права и границы', en: 'Rights and limits' }, d: { ru: 'Что агент делает сам, что только с подтверждения, когда зовёт человека.', en: 'What the agent does alone, what needs approval, when it calls a human.' } },
         { t: { ru: 'Сборка и прогоны', en: 'Build and test runs' }, d: { ru: 'Ваши каналы и CRM, прогон на реальных переписках.', en: 'Your channels and CRM, test runs on real conversations.' } },
-        { t: { ru: 'Запуск и присмотр', en: 'Launch and oversight' }, d: { ru: 'Выключатель в один клик, журнал действий, правки по ходу.', en: 'A one-click off switch, an action log, fixes along the way.' } },
+        { t: { ru: 'Запуск и присмотр', en: 'Launch and oversight' }, d: { ru: 'Понятный выключатель, журнал действий, правки по ходу.', en: 'A clear off switch, an action log, fixes along the way.' } },
       ],
     },
     cta: {
