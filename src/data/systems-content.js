@@ -683,7 +683,7 @@ export const SERVICE_PAGES = {
           flow: [
             // Порядок совпадает с then: t и s - подпись к шагу then[i]
             { t: { ru: 'сразу', en: 'right away' }, s: { ru: 'нескольким сразу, со всеми деталями', en: 'to several at once, with all the details' } },
-            { t: { ru: 'если тишина', en: 'if silent' }, s: { ru: 'после отказа пишет другим', en: 'after a no, asks others' } },
+            { t: { ru: 'если молчат', en: 'if silent' }, s: { ru: 'напомнит, при отказе напишет другим', en: 'follows up, asks others after a no' } },
             { t: { ru: 'когда ответил', en: 'once answered' }, s: { ru: 'пересказ простыми словами', en: 'a plain-language summary' } },
           ],
           when: { ru: 'Клиенту нужен ответ от подрядчика', en: 'A client needs an answer from a contractor' }, then: [{ ru: 'пишет подрядчикам', en: 'messages the contractors' }, { ru: 'ждёт и напоминает', en: 'waits and follows up' }, { ru: 'возвращает ответ клиенту', en: 'returns the answer to the client' }] },
