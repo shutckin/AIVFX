@@ -139,6 +139,14 @@ const PART_5 = [
       { type: 'p', text: 'Names, phone numbers and conversations are personal data. If your clients are in the EU, the GDPR applies: you need a lawful basis for each use of the data, a data processing agreement with every vendor that handles it for you, and a check on whether data leaves the EU. Other countries have their own rules. This is a starting point, not legal advice.' },
       { type: 'p', text: 'One practical detail: Google\'s pricing page states that content sent on the Gemini API free tier is used to improve its products, and content on the paid tier is not. Check the data terms of any provider before real customer messages go in.' },
 
+      { type: 'h2', text: 'When an AI assistant is not needed' },
+      { type: 'ul', items: [
+        '**Few inquiries.** At five a week a manager copes and there is nothing to automate.',
+        '**Every deal is unique.** Project work negotiated from scratch maps poorly onto scripts.',
+        '**No described process.** If nobody can explain what happens to an inquiry after it arrives, process first, tool second.',
+        '**The problem is not response speed.** If customers leave because of price or quality, an assistant will not fix that.',
+      ]},
+
       { type: 'h2', text: 'What to ask a vendor before signing' },
       { type: 'ol', items: [
         'What does the assistant answer when it does not know? The right answer: it says so and hands over to a person instead of inventing something.',
@@ -153,7 +161,7 @@ const PART_5 = [
       { type: 'h3', text: 'How much does an AI assistant cost for a small business?' },
       { type: 'p', text: 'With us, an assistant on a language model starts at $1,800, plus model calls. You can begin with an audit for $300: it shows whether there is anything worth automating. A scripted bot is cheaper, but it only handles the questions you prepared.' },
       { type: 'h3', text: 'How much does it cost to run an AI assistant per month?' },
-      { type: 'p', text: 'Mainly two parts. Model calls: on 25 November 2026 the cheaper models start at $0.10 per 1 million input tokens and $0.50 per 1 million output tokens, and the total depends on your volume. Support: our price starts at $370 per month. Hosting and third-party subscriptions, if the setup needs them, are extra.' },
+      { type: 'p', text: 'Mainly two parts. Model calls: on 25 November 2026 the cheaper models start at $0.10 per 1 million input tokens and $0.50 per 1 million output tokens, and the total depends on your volume. Support: our price starts at $370 per month.' },
       { type: 'h3', text: 'Is the model the biggest part of the bill?' },
       { type: 'p', text: 'It depends on volume and model. In the invented example above, 1,000 conversations cost from about $1.50 to $30 in model calls, far less than the support fee. Long conversations, large documents or a very high volume change that picture.' },
       { type: 'h3', text: 'Can you build an AI assistant for free?' },
