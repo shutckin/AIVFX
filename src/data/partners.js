@@ -40,6 +40,21 @@ export const PARTNERS = {
     url: 'https://www.synthesia.io/?via=artem',
     direct: true,
   },
+  /* GGSel и Plati: маркетплейсы-посредники, ставим в русских статьях вместо
+     обычных ссылок. GGSel ведёт на главную: другой страницы у потока нет.
+     У Plati метка партнёра добавляется к любой странице, поэтому в статье
+     можно писать partner:plati/search/suno. */
+  ggsel: {
+    name: 'GGSel',
+    url: 'https://gglead.org/ggsel3/?flow=22860',
+    direct: true,
+  },
+  plati: {
+    name: 'Plati.market',
+    url: 'https://plati.market/?ai=1487209',
+    direct: true,
+    deep: (path) => `https://plati.market/${path}?ai=1487209`,
+  },
   syntx: {
     name: 'SYNTX',
     url: 'https://t.me/syntxaibot?start=aff_572494981',
@@ -86,9 +101,10 @@ const pageTag = () => {
  * PARTNERS - поменять её и там, иначе переход уйдёт на старую.
  * place: facts, row, side, text. Неизвестный id - пустая строка.
  */
-export const partnerUrl = (id, place = 'link') => {
+export const partnerUrl = (id, place = 'link', path = '') => {
   const p = PARTNERS[id];
   if (!p) return '';
+  if (path && p.deep) return p.deep(path);
   if (p.direct) return p.url;
   return `/go/${id}?from=${encodeURIComponent(`${pageTag()}.${place}`)}`;
 };
