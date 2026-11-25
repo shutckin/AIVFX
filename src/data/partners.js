@@ -27,6 +27,19 @@ export const PARTNERS = {
     url: 'https://higgsfield.ai?fpr=artem-85576c',
     direct: true,
   },
+  /* Magnific и Synthesia: те же правила, что у Higgsfield. У Magnific по
+     договору сайт должен быть объявлен в кабинете до продвижения, и ставим
+     только вне статей про оплату из России. */
+  magnific: {
+    name: 'Magnific',
+    url: 'https://referral.magnific.com/mzZK7Q1',
+    direct: true,
+  },
+  synthesia: {
+    name: 'Synthesia',
+    url: 'https://www.synthesia.io/?via=artem',
+    direct: true,
+  },
   syntx: {
     name: 'SYNTX',
     url: 'https://t.me/syntxaibot?start=aff_572494981',
