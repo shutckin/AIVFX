@@ -4,6 +4,7 @@ import LazyVideo from './LazyVideo';
 import { useLocale } from '../i18n';
 import LangSwitch from './LangSwitch';
 import './fullportfolio.css';
+import './info-page.css';
 
 // Англоязычные подписи фильтров (ключ = f.key из ALL_FILTERS)
 const FILTER_LABELS_EN = {
@@ -146,6 +147,25 @@ const ProjectCard = ({ project, onClick, variant = 'horizontal' }) => {
   );
 };
 
+// Разборы двух работ (утверждены 14.12.2026)
+const CASES = [
+  {
+    "title": "Ролики для застройщика, 34-40 секунд",
+    "text": [
+      "Что на экране: паркинг, лобби, двор, спортивные площадки и природа рядом с домом. Есть горизонтальные версии и вертикальный ролик с ведущей.",
+      "Как сделано: все кадры созданы нейросетями, без съёмки.",
+      "Для чего подходит: показать сцены жизни в доме, который ещё нельзя снять."
+    ]
+  },
+  {
+    "title": "EastRide, заставка сайта, 19 секунд",
+    "text": [
+      "EastRide - справочник аренды байков, авто и туров во Вьетнаме, Таиланде и Индонезии.",
+      "Что сделано: AI-заставка для главной страницы сайта."
+    ]
+  }
+];
+
 const FullPortfolio = ({ onBack }) => {
   const en = useLocale() === 'en';
   const [filterKey, setFilterKey] = useState('all');
@@ -168,7 +188,7 @@ const FullPortfolio = ({ onBack }) => {
     // AI-видео, рекламу и VFX, и заголовок должен это нести
     document.title = en
       ? 'AI Video, Ads & VFX Portfolio - AIVFX Studio Work'
-      : 'Портфолио AIVFX: AI-видео, рекламные ролики, VFX и съёмка';
+      : 'Примеры AI-видео и рекламных роликов - AIVFX';
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
       meta = document.createElement('meta');
@@ -179,7 +199,7 @@ const FullPortfolio = ({ onBack }) => {
       'content',
       en
         ? 'AIVFX portfolio: AI-generated video, ad spots, Reels, product videos, VFX and live shoots for brands. Real client work with process breakdowns, not stock demos.'
-        : 'Портфолио AIVFX: AI-видео, рекламные ролики, Reels, продуктовые видео, VFX и съёмка для брендов. Реальные клиентские работы с разбором процесса, а не стоковые демо.'
+        : 'Примеры работ AIVFX: ролики для застройщиков и заставка EastRide. Что на экране и как сделано.'
     );
   }, [en]);
 
@@ -301,6 +321,13 @@ const FullPortfolio = ({ onBack }) => {
             {en ? 'No works in this category yet.' : 'В этой категории пока нет работ.'}
           </p>
         )}
+
+        {!en && CASES.map((c) => (
+          <section className="ip-section" key={c.title}>
+            <h2>{c.title}</h2>
+            <div className="ip-body">{c.text.map((t) => <p key={t}>{t}</p>)}</div>
+          </section>
+        ))}
       </div>
 
       {modalProject && (

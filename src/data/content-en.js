@@ -35,10 +35,10 @@ export const SERVICES_EN = [
 
 
 export const STATS_EN = [
-  { v: "50", u: "+", l: "Projects delivered" },
-  { v: "72", u: "h", l: "Average turnaround" },
-  { v: "70", u: "%", l: "Budget saved" },
-  { v: "4K", u: "+", l: "Video quality" }
+  { v: "39", u: "", l: "Projects in the catalogue" },
+  { v: "5+", u: "", l: "Working days per video" },
+  { v: "2", u: "", l: "Revision rounds included" },
+  { v: "4K", u: "", l: "Master file" }
 ];
 
 
@@ -58,7 +58,7 @@ export const TESTIMONIALS_EN = [
 export const CLIENTS_EN = ["AUDI", "CINQUE", "PORSCHE", "DYSON", "DEHANCER", "DANUBE", "NL INT.", "WHITEWILL"];
 
 export const COMPARE_OLD_EN = ["Weeks of planning", "Expensive equipment", "A large film crew", "Dependent on weather / location", "Months of post-production"];
-export const COMPARE_NEW_EN = ["Hours from idea to result", "A computer and a creative approach", "A team of 2-3 specialists", "Any location and conditions", "Instant revisions"];
+export const COMPARE_NEW_EN = ["A storyboard before generation", "A computer and a creative approach", "Led by a director", "Any location and conditions", "Two rounds of revisions"];
 
 export const BUDGETS_EN = ["< $1,000", "$1,000-3,000", "$3,000-10,000", "> $10,000", "Let's discuss"];
 

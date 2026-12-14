@@ -24,6 +24,7 @@ const puppeteer = require('puppeteer');
 const {
   BILINGUAL,
   RU_ONLY,
+  ALIASES,
   enRoute,
   canonicalFor,
 } = require('./site-routes');
@@ -44,6 +45,12 @@ for (const logical of BILINGUAL) {
 }
 for (const logical of RU_ONLY) {
   TASKS.push({ route: logical, locale: 'ru', bilingual: false });
+}
+for (const [from, to] of Object.entries(ALIASES)) {
+  const ruUrl = canonicalFor(to);
+  const enUrl = canonicalFor(enRoute(to));
+  TASKS.push({ route: from, locale: 'ru', bilingual: true, ruUrl, enUrl, canonical: ruUrl });
+  TASKS.push({ route: enRoute(from), locale: 'en', bilingual: true, ruUrl, enUrl, canonical: enUrl });
 }
 
 const BUILD_DIR = path.resolve(__dirname, '..', 'build');
@@ -89,7 +96,7 @@ async function main() {
   for (const task of TASKS) {
     const { route, locale } = task;
     const url = `http://localhost:${PORT}${route}`;
-    const canonicalUrl = canonicalFor(route);
+    const canonicalUrl = task.canonical || canonicalFor(route);
     const page = await browser.newPage();
     try {
       await page.setViewport({ width: 1280, height: 800 });
@@ -212,8 +219,8 @@ async function main() {
         // экранные дикторы, когда карточку озвучивают
         setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt',
           locale === 'en'
-            ? 'AIVFX - AI systems, AI video and VFX studio'
-            : 'AIVFX - студия AI-систем, AI-видео и VFX');
+            ? 'AIVFX - AI video studio'
+            : 'AIVFX - студия AI-видео');
 
         // hreflang: убираем старые альтернативы и проставляем заново
         document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());

@@ -95,13 +95,13 @@ const DevelopersVideo = () => {
     meta.setAttribute('content', DEV_PAGE.seoDescription);
   }, []);
 
-  const contactHref = '/video-production/#contact';
+  const contactHref = '/#contact';
 
   return (
     <div className="vp-page dv-page">
       <div className="shell">
         <nav className="dv-topnav" aria-label={DEV_PAGE.nav}>
-          <a className="dv-back" href="/video-production/">{DEV_PAGE.back}</a>
+          <a className="dv-back" href="/">{DEV_PAGE.back}</a>
         </nav>
 
         <header className="dv-hero">

@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import SecHead from './SecHead';
-import ModeToggle from './ModeToggle';
+import VpHeader from './VpHeader';
 import ProcessFlow from './ProcessFlow';
 import LazyVideo from './LazyVideo';
 import ContactForm from './ContactForm';
-import LangSwitch from './LangSwitch';
 import { useLocale, pick, localizedHref } from '../i18n';
 import {
-  VIDEO_PAGE, VIDEO_FORMATS, VIDEO_FAQ,
+  VIDEO_PAGE, VIDEO_PRICES, VIDEO_FAQ,
   VIDEO_SHOWCASE, VIDEO_PROCESS, VIDEO_DELIVERABLES,
 } from '../data/systems-content';
 import { STATS, COMPARE_OLD, COMPARE_NEW, TESTIMONIALS, CLIENTS } from '../data/content';
@@ -18,82 +17,16 @@ import { localizedProjects } from '../data/projects';
 import { DEV_PROMO } from '../data/developers-video';
 import './video-production.css';
 import './training.css'; // врезка «хотите делать сами»
+import './info-page.css'; // таблица цен
 
-// Страница второго направления - AI-контент (/video-production/).
+// Главная страница сайта - AI-видео (с 14.12.2026, по решению Артема).
+// Старый адрес /video-production/ показывает её же с canonical на главную.
 // v3: hero + marquee + полоса фактов + услуги + сравнение + форматы работы
 // (без цен) + отзывы + FAQ + форма. Цены со страницы убраны полностью.
 // v4: своя янтарная палитра (скоуп .vp-page), робот-визуал в hero,
 // топбар без «шага назад».
 // v5: вместо иконок-карточек услуг - витрина реальных кадров (VIDEO_SHOWCASE),
 // плюс два новых блока: таймлайн процесса и список того, что клиент получает.
-
-// Шапка страницы - та же, что на главной: логотип прижат к левому краю
-// экрана, тумблер направлений сразу за ним, CTA - к правому краю. Раньше
-// шапка жила внутри .shell и «висела» посреди экрана, не попадая в углы.
-// Разделы страницы для навигации и подсветки активного пункта
-const VP_NAV = [
-  { id: 'works', label: { ru: 'Работы', en: 'Works' } },
-  { id: 'capabilities', label: { ru: 'Что делаем', en: 'What we do' } },
-  { id: 'process', label: { ru: 'Процесс', en: 'Process' } },
-  { id: 'formats', label: { ru: 'Форматы', en: 'Formats' } },
-  { id: 'contact', label: { ru: 'Контакты', en: 'Contact' } },
-];
-
-const VpHeader = ({ contactHref, en, locale }) => {
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState('hero');
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 60);
-
-      // Активным считаем последний раздел, чей верх уже прошёл треть экрана
-      const y = window.scrollY + window.innerHeight * 0.3;
-      let current = 'hero';
-      for (const item of VP_NAV) {
-        const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= y) current = item.id;
-      }
-      setActive(current);
-    };
-
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const go = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  return (
-    <header className={`header vp-header${scrolled ? ' scrolled' : ''}`}>
-      <a className="logo" href={localizedHref('/video-production/', locale)}>
-        <span className="logo-wm">AIVFX</span>
-      </a>
-      <ModeToggle mode="content" />
-      <nav className="nav-loose vp-nav" aria-label={en ? 'Page sections' : 'Разделы страницы'}>
-        {VP_NAV.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`nav-link${active === item.id ? ' active' : ''}`}
-            onClick={() => go(item.id)}
-          >
-            {pick(locale, item.label)}
-          </button>
-        ))}
-      </nav>
-      <div className="header-status">
-        <LangSwitch locale={locale} />
-        <a className="btn btn-primary vp-header-cta" href={contactHref}>
-          {en ? 'Contact' : 'Связаться'}
-        </a>
-      </div>
-    </header>
-  );
-};
 
 const TechBadges = ({ tech }) => {
   if (tech === 'AI+VFX') {
@@ -149,14 +82,14 @@ const VideoProduction = () => {
   useEffect(() => {
     document.title = en
       ? 'AI Video Production for Business: Ads, Reels, Product Video - AIVFX'
-      : 'AI-видеопродакшн для бизнеса: реклама, Reels, продуктовые ролики - AIVFX';
+      : 'AI-видео и рекламные ролики на нейросетях - студия AIVFX';
     let meta = document.head.querySelector('meta[name="description"]');
     if (!meta) {
       meta = document.createElement('meta');
       meta.setAttribute('name', 'description');
       document.head.appendChild(meta);
     }
-    meta.setAttribute('content', pick(L, VIDEO_PAGE.sub));
+    meta.setAttribute('content', pick(L, VIDEO_PAGE.seoDescription));
   }, [L, en]);
 
   const contactHref = '#contact';
@@ -167,7 +100,7 @@ const VideoProduction = () => {
       {/* Шапка вынесена из .shell: логотип и CTA стоят в углах экрана,
           ровно как на главной. Ссылки «← AIVFX» здесь нет намеренно -
           со страницы уходим переключением направления, а не шагом назад. */}
-      <VpHeader contactHref={contactHref} en={en} locale={L} />
+      <VpHeader contactHref={contactHref} locale={L} />
 
       {/* Первый экран - во всю ширину и высоту окна: заставка EastRide
           (с 03.11.2026 вместо ролика Porsche 2024 года), затемнение и текст
@@ -189,11 +122,11 @@ const VideoProduction = () => {
 
         <div className="shell hero-inner">
           <span className="kicker vp-hero-kicker">
-            {en ? 'AI video & VFX for brands' : 'AI-видео и VFX для брендов'}
+            {pick(L, VIDEO_PAGE.kicker)}
           </span>
 
           <h1 className="hero-headline display">
-            <span className="ln">{pick(L, VIDEO_PAGE.title)}</span>
+            <span className="ln">{`${pick(L, VIDEO_PAGE.title)} `}</span>
             <span className="ln"><span className="accent">{pick(L, VIDEO_PAGE.titleIt)}</span></span>
           </h1>
 
@@ -357,8 +290,8 @@ const VideoProduction = () => {
             title={en ? 'The old world' : 'Старый мир'}
             titleIt={en ? 'vs the new' : 'против нового'}
             side={en
-              ? 'Classic production against an AI pipeline: same cinematic image, a fraction of the time and budget.'
-              : 'Классический продакшн против AI-пайплайна: та же кинематографичная картинка за долю времени и бюджета.'}
+              ? 'Classic production against an AI pipeline: what changes in the timeline, the team and the choice of locations.'
+              : 'Классический продакшн против AI-пайплайна: что меняется в сроках, команде и выборе локаций.'}
             sideTitle="Compare"
           />
           <div className="vp3-compare reveal">
@@ -368,10 +301,6 @@ const VideoProduction = () => {
                 <div className="vp3-anchor">
                   <span className="v">2-6</span>
                   <span className="l">{en ? 'weeks per project' : 'недель на проект'}</span>
-                </div>
-                <div className="vp3-anchor">
-                  <span className="v">100%</span>
-                  <span className="l">{en ? 'of the budget' : 'бюджета'}</span>
                 </div>
               </div>
               <ul className="vp3-compare-list">
@@ -387,12 +316,8 @@ const VideoProduction = () => {
               <h4 className="vp3-compare-head">AIVFX</h4>
               <div className="vp3-compare-anchors">
                 <div className="vp3-anchor">
-                  <span className="v">1-5</span>
-                  <span className="l">{en ? 'days per project' : 'дней на проект'}</span>
-                </div>
-                <div className="vp3-anchor">
-                  <span className="v">~30%</span>
-                  <span className="l">{en ? 'of the budget' : 'бюджета'}</span>
+                  <span className="v">{en ? 'from 5' : 'от 5'}</span>
+                  <span className="l">{en ? 'working days per video' : 'рабочих дней на ролик'}</span>
                 </div>
               </div>
               <ul className="vp3-compare-list">
@@ -433,39 +358,35 @@ const VideoProduction = () => {
         </div>
       </section>
 
-      {/* Форматы работы - без цен, смета под задачу */}
+      {/* Цены: те же, что на /prices/ и в public/pricing.md */}
       <section className="section" id="formats">
         <div className="shell">
           <SecHead
-            num={pick(L, VIDEO_FORMATS.head.num)}
-            title={pick(L, VIDEO_FORMATS.head.title)}
-            titleIt={pick(L, VIDEO_FORMATS.head.titleIt)}
-            side={pick(L, VIDEO_FORMATS.head.side)}
-            sideTitle={VIDEO_FORMATS.head.sideTitle}
+            num={en ? 'Prices' : 'Цены'}
+            title={en ? 'How much' : 'Сколько стоит'}
+            titleIt={en ? 'an AI video costs' : 'AI-видео'}
           />
-          <div className="vp3-formats reveal">
-            {VIDEO_FORMATS.items.map((f, i) => (
-              <div key={i} className={`vp3-format ${f.popular ? 'popular' : ''}`}>
-                {f.popular && (
-                  <span className="vp3-format-badge">
-                    {en ? 'Most popular' : 'Чаще всего'}
-                  </span>
-                )}
-                <span className="vp3-format-timing">{pick(L, f.timing)}</span>
-                <h3 className="vp3-format-name">{pick(L, f.name)}</h3>
-                <p className="vp3-format-desc">{pick(L, f.desc)}</p>
-                <ul className="vp3-format-features">
-                  {f.features.map((feat, j) => (
-                    <li key={j}>
-                      <span className="vp3-tick" aria-hidden="true">✓</span>
-                      <span>{pick(L, feat)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="vp-prices reveal">
+            <table className="ip-table">
+              <thead>
+                <tr>
+                  <th scope="col">{en ? 'Service' : 'Услуга'}</th>
+                  <th scope="col">{en ? 'Price' : 'Цена'}</th>
+                  <th scope="col">{en ? 'Timeline' : 'Срок'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {VIDEO_PRICES.items.map((p) => (
+                  <tr key={p.t.ru}>
+                    <th scope="row">{pick(L, p.t)}</th>
+                    <td className="ip-price">{pick(L, p.price)}</td>
+                    <td>{pick(L, p.term)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <p className="vp3-formats-note">{pick(L, VIDEO_FORMATS.note)}</p>
+          <p className="vp3-formats-note">{pick(L, VIDEO_PRICES.note)}</p>
         </div>
       </section>
 
@@ -504,6 +425,23 @@ const VideoProduction = () => {
                 <span key={i} className="vp3-trust-brand">{c}</span>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section vp-band">
+        <div className="shell">
+          <SecHead
+            num={en ? 'Studio' : 'Студия'}
+            title={en ? 'Who is responsible' : 'Кто отвечает'}
+            titleIt={en ? 'for the result' : 'за результат'}
+          />
+          <div className="ip-body">
+            <p>{pick(L, VIDEO_PAGE.founder)}</p>
+            <p>{pick(L, VIDEO_PAGE.other)}</p>
+            <a className="ip-more" href={localizedHref('/ai-systems/', L)}>
+              {en ? 'AI assistants and automation' : 'AI-ассистенты и автоматизация'}
+            </a>
           </div>
         </div>
       </section>

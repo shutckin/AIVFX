@@ -44,7 +44,9 @@ put('затрутся на следующей сборке. Источник —
 put();
 
 put('## Чем занимается студия');
-put(ru(C.HERO_SYS?.sub));
+put('Главное направление - AI-видео.');
+put(ru(C.VIDEO_PAGE?.sub));
+put(ru(C.VIDEO_PAGE?.other));
 put();
 
 put('## Услуги');
@@ -106,9 +108,10 @@ put('## Частые вопросы и утверждённые ответы');
   put();
 });
 
-put('## Второе направление: AI-видеопродакшн');
-put(ru(C.VIDEO_PAGE?.hero?.sub));
-put('Страница: /video-production/, портфолио: /works/');
+put('## AI-видео: цены и вопросы');
+put('Главная: /, портфолио: /works/, все цены: /prices/, все вопросы: /faq/');
+(C.VIDEO_PRICES?.items || []).forEach((p) => put(`- ${ru(p.t)}: ${ru(p.price)}, ${ru(p.term)}`));
+put(ru(C.VIDEO_PRICES?.note));
 (C.VIDEO_FAQ || []).forEach((f) => {
   put(`В: ${ru(f.q)}`);
   put(`О: ${ru(f.a)}`);
@@ -126,7 +129,7 @@ put();
 put('## Контакты и что обещаем');
 if (C.FOOTER_SYS?.email) put(`Почта: ${C.FOOTER_SYS.email}`);
 if (C.CHAT_DEMO?.lead?.tgUrl) put(`Telegram: ${C.CHAT_DEMO.lead.tgUrl}`);
-put('Цен на сайте нет: смета считается под задачу, ответ с архитектурой решения — в течение 24 часов после брифа.');
+put('Цены «от» опубликованы на /prices/. Точная смета считается под задачу, в течение 24 часов после брифа.');
 
 const text = `${lines.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
 fs.mkdirSync(path.dirname(OUT), { recursive: true });

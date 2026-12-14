@@ -326,7 +326,7 @@ const ServicePage = ({ slug }) => {
             '@type': 'ListItem',
             position: 2,
             name: pick(L, SERVICE_UI.crumbServices),
-            item: `${SITE}${localizedHref('/', L)}#services`,
+            item: `${SITE}${localizedHref('/ai-systems/', L)}#services`,
           },
           {
             '@type': 'ListItem',
@@ -373,7 +373,7 @@ const ServicePage = ({ slug }) => {
             <p className="sp-sub">{pick(L, page.sub)}</p>
             {page.heroActions && (
               <div className="sp-hero-actions">
-                <a className="btn btn-primary" href={`${localizedHref('/', L)}#contact`}>
+                <a className="btn btn-primary" href={`${localizedHref('/ai-systems/', L)}#contact`}>
                   {pick(L, page.heroActions.primary)}<span className="btn-arrow">↗</span>
                 </a>
                 <a className="btn btn-ghost" href="#sp-examples">{pick(L, page.heroActions.secondary)}</a>
@@ -602,7 +602,7 @@ const ServicePage = ({ slug }) => {
             <h2 className="sp-cta-title">{pick(L, page.cta?.title || SERVICE_CTA.title)}</h2>
             <p className="sp-cta-sub">{pick(L, page.cta?.sub || SERVICE_CTA.sub)}</p>
           </div>
-          <a className="btn sp-cta-btn" href={`${localizedHref('/', L)}#contact`}>
+          <a className="btn sp-cta-btn" href={`${localizedHref('/ai-systems/', L)}#contact`}>
             {pick(L, page.cta?.btn || SERVICE_CTA.btn)}<span className="btn-arrow">↗</span>
           </a>
         </section>

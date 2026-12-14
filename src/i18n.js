@@ -63,4 +63,5 @@ export const isRuOnly = (logicalPath) => (
   || logicalPath === '/privacy'
   || logicalPath === '/consent'
   || logicalPath === '/video-production/zastroyshchikam'
+  || ['/about', '/services', '/prices', '/contacts', '/faq'].includes(logicalPath)
 );

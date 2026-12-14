@@ -50,7 +50,7 @@ const lastmodFor = (logical) => {
 const priorityFor = (logical) => {
   if (logical === '/') return '1.0';
   if (logical.startsWith('/services/')) return '0.9';
-  if (logical === '/video-production' || logical === '/works') return '0.9';
+  if (['/ai-systems', '/works', '/services', '/prices', '/about', '/faq'].includes(logical)) return '0.9';
   if (logical === '/blog') return '0.8';
   if (logical.startsWith('/blog/')) return '0.7';
   return '0.3';

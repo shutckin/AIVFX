@@ -1,7 +1,7 @@
 import React, { useEffect, useState, createContext, useContext, lazy, Suspense } from 'react';
 import './index.css';
 import { LocaleContext, getLocaleFromUrl, stripLocale, localizedHref, isRuOnly, useLocale } from './i18n';
-import { FAQ_SYS } from './data/systems-content';
+import { FAQ_SYS, VIDEO_FAQ } from './data/systems-content';
 
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -28,6 +28,7 @@ const loadFaqSection      = () => import('./components/FaqSection');
 const loadServicePage     = () => import('./components/ServicePage');
 const loadVideoProduction = () => import('./components/VideoProduction');
 const loadDevelopersVideo = () => import('./components/DevelopersVideo');
+const loadInfoPage        = () => import('./components/InfoPage');
 
 // ── Демо-ассистент ──
 // Демо-ассистент: сайт сам показывает продукт, который студия продаёт.
@@ -50,6 +51,7 @@ const FaqSection      = lazy(loadFaqSection);
 const ServicePage     = lazy(loadServicePage);
 const VideoProduction = lazy(loadVideoProduction);
 const DevelopersVideo = lazy(loadDevelopersVideo);
+const InfoPage        = lazy(loadInfoPage);
 const ChatWidget      = lazy(loadChatWidget);
 
 const SectionFallback = () => (
@@ -195,22 +197,37 @@ const InfoNotification = ({ isVisible, onClose }) => {
 
 // URL-based routing: читаем путь при загрузке страницы
 // Поддерживаемые URL:
-//   / - главная
+//   / - главная (AI-видео)
+//   /ai-systems - AI-ассистенты и автоматизация
+//   /about, /services, /prices, /contacts, /faq - текстовые страницы (RU)
 //   /works - полный каталог работ
 //   /privacy - политика конфиденциальности
 //   /consent - согласие на обработку персональных данных
+const INFO_PATHS = ['/about', '/services', '/prices', '/contacts', '/faq'];
+
 const getPageFromUrl = () => {
-  if (typeof window === 'undefined') return 'main';
+  if (typeof window === 'undefined') return 'video';
   // Сначала снимаем языковой префикс (/en), потом разбираем логический путь.
   const path = stripLocale(window.location.pathname);
   if (path === '/works' || path === '/portfolio') return 'works';
   if (path === '/privacy' || path === '/privacy-policy') return 'privacy';
   if (path === '/consent') return 'consent';
   if (path === '/blog' || path.startsWith('/blog/')) return 'blog';
-  if (path === '/video-production') return 'video';
+  if (path === '/ai-systems') return 'main';
+  if (INFO_PATHS.includes(path)) return 'info';
   if (path === '/video-production/zastroyshchikam') return 'developers';
   if (path.startsWith('/services/')) return 'service';
-  return 'main';
+  // Главная и её прежний адрес /video-production/
+  return 'video';
+};
+
+// Секции, которые раньше были на главной. Старые ссылки вида /#services
+// продолжают работать: уводим их на страницу, куда секция переехала.
+const MOVED_HASHES = { '#services': '/ai-systems/#services', '#cases': '/ai-systems/#cases', '#training': '/ai-systems/#training', '#about': '/ai-systems/#about' };
+const redirectMovedHash = () => {
+  if (stripLocale(window.location.pathname) !== '/') return;
+  const target = MOVED_HASHES[window.location.hash];
+  if (target) window.location.replace(localizedHref(target, getLocaleFromUrl()));
 };
 
 // Английский адрес русскоязычной-только страницы: уводим на русскую
@@ -265,6 +282,8 @@ export const preloadRouteChunks = () => {
     chunks.push(loadServicePage());
   } else if (page === 'video') {
     chunks.push(loadVideoProduction());
+  } else if (page === 'info') {
+    chunks.push(loadInfoPage());
   } else if (page === 'developers') {
     chunks.push(loadDevelopersVideo());
   } else if (page === 'works') {
@@ -296,6 +315,7 @@ function App() {
 
   // Английский адрес русскоязычной-только страницы уводим на русскую версию
   useEffect(redirectRuOnlyFromEn, []);
+  useEffect(redirectMovedHash, []);
 
   // Локализованные title/description + скролл к якорю (#contact)
   // после перехода со страниц услуг и /video-production
@@ -352,14 +372,16 @@ function App() {
     // прокрутка к якорю, и ранний return из одной ветки отменил бы её
     const cleanups = [];
 
-    if (page === 'main' && typeof document !== 'undefined') {
+    if ((page === 'main' || page === 'video') && typeof document !== 'undefined') {
+      const items = page === 'video' ? VIDEO_FAQ : FAQ_SYS;
+      document.querySelectorAll('script[data-home-faq]').forEach((el) => el.remove());
       const script = document.createElement('script');
       script.type = 'application/ld+json';
       script.setAttribute('data-home-faq', '1');
       script.textContent = JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: FAQ_SYS.map((item) => ({
+        mainEntity: items.map((item) => ({
           '@type': 'Question',
           name: en ? item.q.en : item.q.ru,
           acceptedAnswer: { '@type': 'Answer', text: en ? item.a.en : item.a.ru },
@@ -390,7 +412,8 @@ function App() {
   const showDevelopers    = page === 'developers';
   // Тёмные страницы (AI-контент, застройщики, портфолио): помечаем <html>,
   // чтобы фон за пределами страницы и зерно были тёмными, а не светлыми.
-  const isDarkPage = showVideoPage || showDevelopers || showFullPortfolio;
+  const showInfoPage      = page === 'info';
+  const isDarkPage = showVideoPage || showInfoPage || showDevelopers || showFullPortfolio;
   useEffect(() => {
     document.documentElement.classList.toggle('page-dark', isDarkPage);
   }, [isDarkPage]);
@@ -423,14 +446,14 @@ function App() {
   const showSuccess = () => { setShowSuccessModal(true); setShowInfoNotification(false); };
   const hideSuccess = () => setShowSuccessModal(false);
   const showPrivacy = () => navigate('privacy', '/privacy/');
-  const hidePrivacy = () => navigate('main', '/');
+  const hidePrivacy = () => navigate('video', '/');
   const showConsent = () => navigate('consent', '/consent/');
-  const hideConsent = () => navigate('main', '/');
+  const hideConsent = () => navigate('video', '/');
   const showAllPortfolio = () => navigate('works', '/works/');
   const hideAllPortfolio = () => {
     // Каталог работ относится к AI-контенту: возвращаемся на его страницу
     // и прокручиваем к ленте работ (раньше вёл на главную AI-систем)
-    navigate('video', '/video-production/');
+    navigate('video', '/');
     setTimeout(() => {
       const el = document.getElementById('works');
       if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -439,7 +462,7 @@ function App() {
 
   // ── Навигация по блогу ──
   const showBlog = () => { navigate('blog', '/blog/'); setBlogSlug(null); window.scrollTo(0, 0); };
-  const hideBlog = () => navigate('main', '/');
+  const hideBlog = () => navigate('video', '/');
   const openBlogPost = (slug) => { navigate('blog', `/blog/${slug}/`); setBlogSlug(slug); window.scrollTo(0, 0); };
   const backToBlogList = () => { navigate('blog', '/blog/'); setBlogSlug(null); window.scrollTo(0, 0); };
 
@@ -520,6 +543,13 @@ function App() {
             {/* vp-theme: янтарная палитра направления «AI-контент» - вместе с футером */}
             <div className="vp-theme">
               <main><VideoProduction /></main>
+              <Footer />
+            </div>
+          </Suspense>
+        ) : showInfoPage ? (
+          <Suspense fallback={<SectionFallback />}>
+            <div className="vp-theme">
+              <main><InfoPage slug={stripLocale(window.location.pathname).slice(1)} /></main>
               <Footer />
             </div>
           </Suspense>

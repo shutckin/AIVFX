@@ -1189,8 +1189,8 @@ export const ABOUT_SYS = {
       en: 'We started as an AI production studio: generative video, VFX and content pipelines for brands. That is where we learned the key skill: assembling models, APIs and integrations into systems that run every day without supervision.',
     },
     {
-      ru: 'Сегодня главный фокус AIVFX: приём и квалификация заявок, ассистенты, автоматизация процессов.',
-      en: 'Today the main focus of AIVFX is lead intake and qualification, assistants and process automation.',
+      ru: 'AI-видео остаётся главным направлением AIVFX. Отдельно внедряем приём и квалификацию заявок, ассистентов и автоматизацию процессов.',
+      en: 'AI video remains the main focus of AIVFX. Separately, we build lead intake and qualification, assistants and process automation.',
     },
   ],
   // «Для кого» - чипы в карточке с текстом
@@ -1295,8 +1295,8 @@ export const CONTACT_SYS = {
 // ── Футер ──────────────────────────────────────────────────────────────
 export const FOOTER_SYS = {
   desc: {
-    ru: 'Студия AI-систем и автоматизаций для бизнеса. Делаем ассистентов, приём заявок и связку с CRM: от первой заявки до повторных продаж.',
-    en: 'A studio for business AI systems and automation. We build assistants, lead intake and CRM integrations: from the first inquiry to repeat sales.',
+    ru: 'Студия AI-видео режиссёра Артема Шуткина. Также внедряем AI-ассистентов для заявок и обучаем AI-видео.',
+    en: 'An AI video studio led by director Artem Shutkin. We also build AI assistants for inquiries.',
   },
   servicesTitle: { ru: 'Услуги', en: 'Services' },
   services: [
@@ -1315,14 +1315,26 @@ export const FOOTER_SYS = {
   ],
 };
 
-// ── Страница /video-production (второе направление) ────────────────────
+// ── Главная: AI-видео (основное направление с 14.12.2026) ────────────────────
 export const VIDEO_PAGE = {
-  kicker: { ru: 'Направление / AI-видеопродакшн', en: 'Direction / AI video production' },
-  title: { ru: 'AI-видео и VFX', en: 'AI video & VFX' },
-  titleIt: { ru: 'для брендов', en: 'for brands' },
+  kicker: { ru: 'Студия режиссёра Артема Шуткина', en: 'A studio led by director Artem Shutkin' },
+  title: { ru: 'Рекламные ролики', en: 'AI video & VFX' },
+  titleIt: { ru: 'на нейросетях', en: 'for brands' },
   sub: {
-    ru: 'Второе направление AIVFX: рекламные ролики, продуктовые видео и вирусный контент с помощью генеративного AI и классического VFX.',
-    en: 'AIVFX’s second direction: commercials, product videos and viral content built with generative AI and classic VFX. Hollywood-grade quality in days, not weeks.',
+    ru: 'AIVFX делает рекламные, продуктовые и вертикальные AI-видео для бизнеса: от сценария до готового файла. Ролик 20-30 секунд стоит от 50 000 ₽ и занимает от 5 рабочих дней.',
+    en: 'AIVFX makes AI commercials, product videos and vertical videos for business, from script to final file. A 20-30 second video starts at $610 and takes from 5 working days.',
+  },
+  seoDescription: {
+    ru: 'Студия AIVFX делает рекламные, продуктовые и вертикальные ролики с помощью нейросетей. Ролик 20-30 секунд от 50 000 ₽, от 5 рабочих дней.',
+    en: 'AIVFX makes AI commercials, product videos and vertical videos for business. A 20-30 second video starts at $610 and takes from 5 working days.',
+  },
+  founder: {
+    ru: 'Проекты ведёт Артем Шуткин, режиссёр и видеооператор. Он снимает с 2013 года и использует в AI-видео те же принципы: композицию, свет, движение камеры и ритм монтажа.',
+    en: 'Projects are led by Artem Shutkin, a director and cinematographer. He has been filming since 2013 and applies the same principles to AI video: composition, light, camera movement and editing rhythm.',
+  },
+  other: {
+    ru: 'AIVFX также внедряет AI-ассистентов, которые отвечают на заявки и передают их в CRM, и обучает созданию AI-видео.',
+    en: 'AIVFX also builds AI assistants that answer inquiries and pass them to a CRM.',
   },
   portfolioCta: { ru: 'Смотреть портфолио', en: 'View portfolio' },
   contactCta: { ru: 'Обсудить ролик', en: 'Discuss a video' },
@@ -1341,78 +1353,47 @@ export const CTA_BREAK = {
   tgUrl: 'https://t.me/aivfx',
 };
 
-// ── Видео-направление: форматы работы БЕЗ цен (смета под задачу) ───────
-export const VIDEO_FORMATS = {
-  head: {
-    num: { ru: 'Форматы', en: 'Formats' },
-    title: { ru: 'Три формата', en: 'Three formats' },
-    titleIt: { ru: 'работы', en: 'of engagement' },
-    side: {
-      ru: 'Стоимость считаем сметой под задачу. Бриф бесплатный, оценка - в течение 24 часов.',
-      en: 'Pricing is a per-project estimate. The brief is free; you get the quote within 24 hours.',
-    },
-    sideTitle: 'How we work',
-  },
+// ── Видео: цены. Держать равными public/pricing.md и src/data/info-pages.js ──
+export const VIDEO_PRICES = {
   items: [
-    {
-      name: { ru: 'Тест-ролик', en: 'Test video' },
-      timing: { ru: '~72 часа', en: '~72 hours' },
-      desc: { ru: 'Проверить формат и качество на короткой задаче.', en: 'Validate the format and quality on a short task.' },
-      features: [
-        { ru: '1-2 минуты готового видео', en: '1-2 minutes of finished video' },
-        { ru: 'AI-генерация + базовый VFX', en: 'AI generation + basic VFX' },
-        { ru: '3 итерации правок', en: '3 revision rounds' },
-      ],
-    },
-    {
-      name: { ru: 'Кампания', en: 'Campaign' },
-      timing: { ru: '~1 неделя', en: '~1 week' },
-      desc: { ru: 'Основной ролик плюс адаптации под площадки.', en: 'A hero video plus platform adaptations.' },
-      popular: true,
-      features: [
-        { ru: 'Ролик до 5 минут + адаптации', en: 'Up to 5 minutes + adaptations' },
-        { ru: 'Продвинутый AI + сложный VFX, 4K', en: 'Advanced AI + complex VFX, 4K' },
-        { ru: 'Безлимит правок, персональный менеджер', en: 'Unlimited revisions, dedicated manager' },
-      ],
-    },
-    {
-      name: { ru: 'Флагман', en: 'Flagship' },
-      timing: { ru: '~2 недели', en: '~2 weeks' },
-      desc: { ru: 'Фильм бренда с полной кастомизацией.', en: 'A brand film with full customization.' },
-      features: [
-        { ru: 'Без ограничений по длительности', en: 'No duration limits' },
-        { ru: 'Голливудский VFX, многокамерные сцены', en: 'Hollywood-grade VFX, multi-camera scenes' },
-        { ru: 'Полная кастомизация под бренд', en: 'Full customization for the brand' },
-      ],
-    },
+    { t: { ru: 'Оживить фото или товар, одна сцена до 10 секунд', en: 'Animate a photo or product, one scene up to 10 seconds' }, price: { ru: '10 000 ₽', en: '$120' }, term: { ru: '1-2 дня', en: '1-2 days' } },
+    { t: { ru: 'AI-ролик 20-30 секунд', en: 'AI video, 20-30 seconds' }, price: { ru: 'от 50 000 ₽', en: 'from $610' }, term: { ru: 'от 5 рабочих дней', en: 'from 5 working days' } },
+    { t: { ru: 'AI-ролик до 1 минуты', en: 'AI video up to 1 minute' }, price: { ru: 'от 100 000 ₽', en: 'from $1,200' }, term: { ru: 'от 7 рабочих дней', en: 'from 7 working days' } },
+    { t: { ru: '10 вертикальных роликов по 10-20 секунд', en: '10 vertical videos, 10-20 seconds each' }, price: { ru: 'от 120 000 ₽', en: 'from $1,460' }, term: { ru: 'от 10 рабочих дней', en: 'from 10 working days' } },
+    { t: { ru: 'AI-ролик до 5 минут, 4K', en: 'AI video up to 5 minutes, 4K' }, price: { ru: 'от 200 000 ₽', en: 'from $2,450' }, term: { ru: 'по смете', en: 'by estimate' } },
+    { t: { ru: 'Премиум-проект с уникальными персонажами', en: 'Premium project with unique characters' }, price: { ru: 'от 400 000 ₽', en: 'from $4,900' }, term: { ru: 'по смете', en: 'by estimate' } },
   ],
   note: {
-    ru: 'Точную смету и сроки присылаем после брифа - в течение 24 часов.',
-    en: 'We send the exact estimate and timeline after the brief - within 24 hours.',
+    ru: '«От» означает нижнюю границу. Два круга правок входят в работу. Точную смету пришлём в течение 24 часов после брифа.',
+    en: '"From" means the lower limit. Two rounds of revisions are included. We send an exact estimate within 24 hours after the brief.',
   },
 };
 
-// ── Видео-направление: FAQ без цен ─────────────────────────────────────
+// ── Видео: вопросы на главной. Полный список - /faq/ ──
 export const VIDEO_FAQ = [
   {
-    q: { ru: 'Какие форматы видео вы делаете?', en: 'What video formats do you produce?' },
-    a: { ru: 'Все популярные: от Reels и Shorts до полноформатных рекламных роликов и фильмов бренда. Адаптируем под любую площадку.', en: 'All popular ones: from Reels and Shorts to full-length commercials and brand films. We adapt to any platform.' },
+    q: { ru: 'Сколько стоит рекламный ролик, сделанный нейросетью?', en: 'How much does an AI commercial cost?' },
+    a: { ru: 'В AIVFX ролик на 20-30 секунд стоит от 50 000 ₽, ролик до минуты - от 100 000 ₽. Итоговая цена зависит от числа сцен и персонажей, графики и количества версий.', en: 'A 20-30 second video at AIVFX starts at $610, a video up to one minute at $1,200. The final price depends on the number of scenes and characters, graphics and versions.' },
   },
   {
-    q: { ru: 'Как быстро будет готов ролик?', en: 'How fast will the video be ready?' },
-    a: { ru: 'Тест-ролик - около 72 часов, кампания - около недели, флагманский проект - около двух. Точные сроки фиксируем в смете.', en: 'A test video takes about 72 hours, a campaign about a week, a flagship project about two. Exact timelines are fixed in the estimate.' },
+    q: { ru: 'За сколько дней можно сделать AI-ролик?', en: 'How long does an AI video take?' },
+    a: { ru: 'Ролик на 20-30 секунд занимает от 5 рабочих дней, ролик до минуты - от 7. Пакет из 10 вертикальных роликов - от 10 рабочих дней.', en: 'A 20-30 second video takes from 5 working days, a video up to one minute from 7. A package of 10 vertical videos takes from 10 working days.' },
   },
   {
-    q: { ru: 'Сколько это стоит?', en: 'How much does it cost?' },
-    a: { ru: 'Каждый проект считаем сметой под задачу: длительность, сложность графики, количество адаптаций. Бриф бесплатный, оценку присылаем в течение 24 часов.', en: 'Every project is priced individually: duration, VFX complexity, number of adaptations. The brief is free; we send the quote within 24 hours.' },
+    q: { ru: 'Что входит в стоимость AI-видео?', en: 'What is included in the price?' },
+    a: { ru: 'Сценарий, генерация кадров, озвучка, музыка и монтаж. В ролик до минуты также входят раскадровка и мастер-файл в 4K.', en: 'Script, shot generation, voice-over, music and editing. A video up to one minute also includes a storyboard and a 4K master file.' },
   },
   {
-    q: { ru: 'Можно ли вносить правки?', en: 'Can we request revisions?' },
-    a: { ru: 'Да. Количество итераций зависит от формата; в «Кампании» и «Флагмане» правки безлимитные.', en: 'Yes. The number of rounds depends on the format; Campaign and Flagship come with unlimited revisions.' },
+    q: { ru: 'Сколько правок можно внести?', en: 'How many revisions are included?' },
+    a: { ru: 'В работу входят два круга правок. Сценарий и раскадровка утверждаются до генерации, поэтому крупные изменения лучше вносить на этом этапе.', en: 'Two rounds of revisions are included. You approve the script and storyboard before generation, so larger changes are best made at that stage.' },
   },
   {
-    q: { ru: 'Чем AI-продакшн лучше классической съёмки?', en: 'Why is AI production better than a classic shoot?' },
-    a: { ru: 'Без съёмочной группы, аренды локаций и месяцев постпродакшена: любые локации и сцены собираются в разы быстрее и заметно дешевле - при кинематографичной картинке.', en: 'No film crew, location rentals or months of post: any location or scene comes together several times faster and materially cheaper - with a cinematic image.' },
+    q: { ru: 'Можно ли показать мой настоящий товар?', en: 'Can you show my real product?' },
+    a: { ru: 'Да, за основу берутся фотографии или съёмка товара. Если нужна точная фактура или надпись, сгенерированные сцены соединяют с реальной съёмкой.', en: 'Yes, we work from photos or footage of the product. If exact texture or lettering matters, we combine generated scenes with live footage.' },
+  },
+  {
+    q: { ru: 'Когда AI-видео заказывать не стоит?', en: 'When is AI video the wrong choice?' },
+    a: { ru: 'Когда важна документальная точность: интервью, отзыв реального клиента, демонстрация работы устройства. Для таких задач лучше обычная съёмка.', en: 'When documentary accuracy matters: an interview, a real customer review or a device demonstration. Regular filming is better for these tasks.' },
   },
 ];
 
@@ -1689,7 +1670,6 @@ export const VIDEO_PROCESS = {
         { ru: 'Ограничения бренда: палитра, шрифты, тон', en: 'Brand constraints: palette, type, tone of voice' },
       ],
       out: { ru: 'мудборд', en: 'moodboard' },
-      time: { ru: '1-2 дня', en: '1-2 days' },
     },
     {
       num: '02',
@@ -1704,7 +1684,6 @@ export const VIDEO_PROCESS = {
         { ru: 'Черновой текст закадрового голоса', en: 'A draft of the voice-over script' },
       ],
       out: { ru: 'раскадровка', en: 'storyboard' },
-      time: { ru: '2-3 дня', en: '2-3 days' },
     },
     {
       num: '03',
@@ -1719,7 +1698,6 @@ export const VIDEO_PROCESS = {
         { ru: 'Досъёмка там, где генерация не даёт точности', en: 'Live footage where generation cannot be precise enough' },
       ],
       out: { ru: 'черновые сцены', en: 'rough scenes' },
-      time: { ru: '3-7 дней', en: '3-7 days' },
     },
     {
       num: '04',
@@ -1734,7 +1712,6 @@ export const VIDEO_PROCESS = {
         { ru: 'Цветокоррекция и титры в стиле бренда', en: 'Colour grading and titles in the brand style' },
       ],
       out: { ru: 'превью-версия', en: 'preview cut' },
-      time: { ru: '2-4 дня', en: '2-4 days' },
     },
     {
       num: '05',
@@ -1749,7 +1726,6 @@ export const VIDEO_PROCESS = {
         { ru: 'Исходники и права на использование', en: 'Source files and usage rights' },
       ],
       out: { ru: 'мастер-файлы', en: 'master files' },
-      time: { ru: '1-2 дня', en: '1-2 days' },
     },
   ],
 };

@@ -43,9 +43,10 @@ const PART_2 = [
       { type: 'h2', text: 'Cost benchmarks' },
       { type: 'p', text: 'So you have something to work from, here are real benchmarks for the 2026 market:' },
       { type: 'ul', items: [
-        'Basic clip (1-2 minutes, HD, simple story): from $610.',
-        'Professional (up to 5 minutes, 4K, VFX effects): from $1,800.',
-        'Premium project (unique characters, complex graphics, Hollywood level): from $3,700.',
+        'Basic clip (20-30 seconds, simple story): from $610.',
+        'Clip up to 1 minute: from $1,200.',
+        'Professional (up to 5 minutes, 4K, VFX effects): from $2,450.',
+        'Premium project (unique characters, complex graphics, Hollywood level): from $4,900.',
       ]},
       { type: 'p', text: 'For comparison: a traditional shoot of a clip at the same level would cost 2-4 times more and take several times longer.' },
 

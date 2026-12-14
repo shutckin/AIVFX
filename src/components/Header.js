@@ -44,7 +44,7 @@ const Header = () => {
       scrollToSection(id);
       return;
     }
-    window.location.assign(`${localizedHref('/', locale)}#${id}`);
+    window.location.assign(`${localizedHref('/ai-systems/', locale)}#${id}`);
   };
 
   // Пока меню открыто, страница под ним не должна прокручиваться: иначе

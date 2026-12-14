@@ -1,11 +1,26 @@
 import React from 'react';
 import { useNotification } from '../App';
 import { useLocale, pick, localizedHref } from '../i18n';
-import { NAV_SYS, FOOTER_SYS } from '../data/systems-content';
+import { FOOTER_SYS } from '../data/systems-content';
 import SocialLinks from './SocialLinks';
 
+const NAV_RU = [
+  { href: '/', label: 'Главная' },
+  { href: '/works/', label: 'Работы' },
+  { href: '/services/', label: 'Услуги' },
+  { href: '/prices/', label: 'Цены' },
+  { href: '/about/', label: 'О студии' },
+  { href: '/faq/', label: 'Вопросы' },
+  { href: '/contacts/', label: 'Контакты' },
+];
+const NAV_EN = [
+  { href: '/', label: 'Home' },
+  { href: '/works/', label: 'Works' },
+  { href: '/ai-systems/', label: 'AI systems' },
+];
+
 const Footer = () => {
-  const { scrollToSection, showPrivacy, showConsent, showBlog } = useNotification();
+  const { showPrivacy, showConsent, showBlog } = useNotification();
   const locale = useLocale();
   const en = locale === 'en';
   const blogHref = localizedHref('/blog/', locale);
@@ -21,19 +36,14 @@ const Footer = () => {
             <h5>{en ? 'Studio' : 'Студия'}</h5>
             <p>{pick(locale, FOOTER_SYS.desc)}</p>
             <p className="footer-est">
-              {en ? 'Est. 2024 · AI systems & content' : 'Est. 2024 · AI-системы и контент'}
+              {en ? 'Est. 2024 · AI video' : 'Est. 2024 · AI-видео'}
             </p>
           </div>
           <div className="footer-col">
             <h5>{en ? 'Navigation' : 'Навигация'}</h5>
             <ul>
-              <li><button type="button" onClick={() => scrollToSection('hero')}>{en ? 'Home' : 'Главная'}</button></li>
-              {/* Русскоязычные пункты на английской версии скрываем:
-                  секции, на которую они ведут, там нет */}
-              {NAV_SYS.filter((item) => !(item.ruOnly && en)).map((item) => (
-                <li key={item.id}>
-                  <button type="button" onClick={() => scrollToSection(item.id)}>{pick(locale, item.label)}</button>
-                </li>
+              {(en ? NAV_EN : NAV_RU).map((item) => (
+                <li key={item.href}><a href={localizedHref(item.href, locale)}>{item.label}</a></li>
               ))}
               <li>
                 <a href={blogHref} onClick={(e) => { e.preventDefault(); showBlog(); }}>
@@ -51,7 +61,7 @@ const Footer = () => {
                 </li>
               ))}
               <li>
-                <a href={localizedHref('/video-production/', locale)}>{pick(locale, FOOTER_SYS.videoLink)}</a>
+                <a href={localizedHref('/', locale)}>{pick(locale, FOOTER_SYS.videoLink)}</a>
               </li>
               {/* Обучение только в русском подвале: занятия ведутся
                   по-русски, английских версий этих страниц нет. */}

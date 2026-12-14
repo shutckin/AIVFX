@@ -75,7 +75,7 @@ const PART_8 = [
       { type: 'h2', text: 'When something else fits better' },
       { type: 'p', text: 'Suno is not the only way to get music under a video, and sometimes it is the wrong tool. If the job is a bed under a three-minute clip nobody will listen to closely, a licensed stock library is cheaper: the track is already mixed and the rights are clear from minute one.' },
       { type: 'p', text: 'Suno earns its place where the job needs an actual song rather than a bed: a jingle with a brand name in the hook, a birthday track with someone\'s name in it, a song built around a specific line of lyrics. That is not something a stock library carries by definition.' },
-      { type: 'p', text: 'If working this out alone is not the goal, we [produce video end to end](/video-production/) and run [AI video training](/services/obuchenie-ai-video/) for teams building the skill in house.' },
+      { type: 'p', text: 'If working this out alone is not the goal, we [produce video end to end](/) and run [AI video training](/services/obuchenie-ai-video/) for teams building the skill in house.' },
       { type: 'partner', id: 'syntx' },
       { type: 'h2', text: 'Frequently asked questions' },
       { type: 'h3', text: 'Does the free plan give any commercial rights at all?' },

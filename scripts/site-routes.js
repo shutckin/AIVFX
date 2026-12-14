@@ -85,7 +85,7 @@ const RU_ONLY_SERVICES = SERVICE_SLUGS.filter((s) => s.startsWith('obuchenie-'))
 const BILINGUAL = [
   '/',
   ...SERVICE_SLUGS.filter((s) => !RU_ONLY_SERVICES.includes(s)).map((s) => `/services/${s}`),
-  '/video-production',
+  '/ai-systems',
   '/works',
   '/blog',
   ...BLOG_SLUGS.filter(translated).map((s) => `/blog/${s}`),
@@ -94,6 +94,11 @@ const BILINGUAL = [
 // Только на русском: юридические страницы (своя юрисдикция), обучение
 // (см. выше) и статьи, которые ещё не переведены
 const RU_ONLY = [
+  '/about',
+  '/services',
+  '/prices',
+  '/contacts',
+  '/faq',
   '/privacy',
   '/consent',
   // Страница для застройщиков: закон о рекламе и ЕИСЖС - российская специфика
@@ -101,6 +106,10 @@ const RU_ONLY = [
   ...RU_ONLY_SERVICES.map((s) => `/services/${s}`),
   ...BLOG_SLUGS.filter((s) => !translated(s)).map((s) => `/blog/${s}`),
 ];
+
+// Старые адреса: страница по ним открывается, но canonical ведёт на новую.
+// В карту сайта не попадают. 14.12.2026 страница AI-видео стала главной.
+const ALIASES = { '/video-production': '/' };
 
 // Логический путь → EN-маршрут ('/' → '/en', '/blog' → '/en/blog')
 const enRoute = (logical) => (logical === '/' ? '/en' : `/en${logical}`);
@@ -118,6 +127,7 @@ module.exports = {
   SERVICE_SLUGS,
   BILINGUAL,
   RU_ONLY,
+  ALIASES,
   enRoute,
   canonicalFor,
 };

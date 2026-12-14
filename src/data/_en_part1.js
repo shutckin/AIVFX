@@ -130,7 +130,7 @@ const PART_1 = [
     excerpt:
       'A complete breakdown of the AI-video creation process: from the first idea to the final clip. No fluff - just real steps, tools, and timelines.',
     content: [
-      { type: 'p', text: 'Just two years ago, the phrase "make an ad video" meant a film crew, a studio rental, actors, a week of editing, and a budget starting in the hundreds of thousands. Today you can get the same result in 72 hours and several times cheaper - with the help of neural networks. But "a neural network will make the video for you" is a myth. AI is a powerful tool, but without an understanding of the process it produces beautiful nonsense. In this guide we break down step by step how an AI video that you would not be ashamed to show a client is actually made.' },
+      { type: 'p', text: 'Just two years ago, the phrase "make an ad video" meant a film crew, a studio rental, actors, a week of editing, and a budget starting in the hundreds of thousands. Today a short video can be ready from 5 working days and for less - with the help of neural networks. But "a neural network will make the video for you" is a myth. AI is a powerful tool, but without an understanding of the process it produces beautiful nonsense. In this guide we break down step by step how an AI video that you would not be ashamed to show a client is actually made.' },
 
       { type: 'h2', text: 'Step 1. Idea and script - the foundation of everything' },
       { type: 'p', text: 'The main mistake beginners make is rushing straight to the neural network and typing "make a cool coffee ad." That is not how it works. An AI video starts not with generation but with a clear answer to three questions: what are we advertising, to whom, and what single action should the viewer take after watching.' },
@@ -164,9 +164,10 @@ const PART_1 = [
 
       { type: 'h2', text: 'How long it takes in practice' },
       { type: 'ul', items: [
-        'A basic clip (1-2 minutes, HD): from 72 hours.',
-        'A professional one with VFX (up to 5 minutes, 4K): about a week.',
-        'A complex project with unique characters and effects: 1-2 weeks.',
+        'A 20-30 second video: from 5 working days.',
+        'A video up to 1 minute: from 7 working days.',
+        'A professional one with VFX (up to 5 minutes, 4K): by estimate.',
+        'A complex project with unique characters and effects: by estimate.',
       ]},
       { type: 'p', text: 'This is 5-10 times faster than traditional production, where just scheduling a shoot day can take two weeks.' },
 

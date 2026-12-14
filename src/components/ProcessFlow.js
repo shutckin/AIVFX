@@ -35,7 +35,6 @@ const ProcessFlow = () => {
 
         <div className="vpf-step-head">
           <span className="vpf-step-num mono">{s.num}</span>
-          <span className="vpf-step-time mono">{pick(L, s.time)}</span>
         </div>
 
         <h3 className="vpf-step-title">{pick(L, s.title)}</h3>

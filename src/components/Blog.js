@@ -69,7 +69,7 @@ const BlogPost = ({ post, onBack, onBackToList, onOpenPost }) => {
             '@type': 'Person',
             name: en ? 'Artem Shutkin' : 'Артем Шуткин',
             jobTitle: en ? 'Director, AI video producer' : 'Режиссёр, продюсер AI-видео',
-            url: `${SITE}/#about`,
+            url: `${SITE}/about/`,
             sameAs: ['https://t.me/aivfx'],
           },
           publisher: {
