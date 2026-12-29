@@ -41,7 +41,7 @@ const MODELS = [
   },
   {
     имя: 'Seedance',
-    версия: '2.5',
+    версия: '2.6',   // сверено 29.12.2026; остальная таблица - по CHECKED_AT
     сверять: 'https://seed.bytedance.com/',
     регексп: /Seedance\s+(\d+(?:\.\d+)?)/g,
   },
