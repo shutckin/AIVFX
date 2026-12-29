@@ -16,6 +16,10 @@ const walk = (dir, out = []) => {
   return out;
 };
 
+// Пустое место с переносом строки React выбрасывает, а пробел внутри строки
+// ({текст} <span>) это отдельный текстовый узел, его надо считать
+const isGap = (v) => !v.trim() && v.includes('\n');
+
 const hits = [];
 for (const file of walk('src')) {
   const code = fs.readFileSync(file, 'utf8');
@@ -27,12 +31,12 @@ for (const file of walk('src')) {
   traverse(ast, {
     JSXElement(p) {
       const kids = p.node.children.filter((c) =>
-        !(c.type === 'JSXText' && !c.value.trim()) &&
+        !(c.type === 'JSXText' && isGap(c.value)) &&
         !(c.type === 'JSXExpressionContainer' && c.expression.type === 'JSXEmptyExpression'));
 
       for (let i = 0; i < kids.length - 1; i++) {
         const a = kids[i], b = kids[i + 1];
-        const isText = (n) => n.type === 'JSXText' && n.value.trim();
+        const isText = (n) => n.type === 'JSXText';
         const isExpr = (n) => n.type === 'JSXExpressionContainer';
         if ((isText(a) && isExpr(b)) || (isExpr(a) && isText(b))) {
           const name = p.node.openingElement.name.name || '?';

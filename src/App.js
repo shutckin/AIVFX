@@ -1,58 +1,11 @@
-import React, { useEffect, useState, createContext, useContext, lazy, Suspense } from 'react';
+import React, { useEffect, useState, createContext, useContext } from 'react';
 import './index.css';
 import { LocaleContext, getLocaleFromUrl, stripLocale, localizedHref, isRuOnly, useLocale } from './i18n';
+import { lazyPart } from './lib/lazyPart';
 import { FAQ_SYS, VIDEO_FAQ } from './data/systems-content';
 
 import Header from './components/Header';
 import Hero from './components/Hero';
-
-// Ленивые чанки объявлены парами «фабрика импорта + lazy-компонент».
-// Фабрика нужна, чтобы прогреть чанк до гидратации - см. preloadRouteChunks.
-const loadAboutUs        = () => import('./components/AboutUs');
-const loadContactForm    = () => import('./components/ContactForm');
-const loadFooter         = () => import('./components/Footer');
-const loadPrivacyPolicy  = () => import('./components/PrivacyPolicy');
-const loadFullPortfolio  = () => import('./components/FullPortfolio');
-const loadConsent        = () => import('./components/Consent');
-const loadBlog           = () => import('./components/Blog');
-const loadCookieBanner   = () => import('./components/CookieBanner');
-
-// ── Новые секции главной (AI Systems) ──
-const loadProblems        = () => import('./components/Problems');
-const loadServicesSystems = () => import('./components/ServicesSystems');
-const loadCases           = () => import('./components/Cases');
-const loadTraining        = () => import('./components/Training');
-const loadFaqSection      = () => import('./components/FaqSection');
-
-// ── Новые страницы ──
-const loadServicePage     = () => import('./components/ServicePage');
-const loadVideoProduction = () => import('./components/VideoProduction');
-const loadDevelopersVideo = () => import('./components/DevelopersVideo');
-const loadInfoPage        = () => import('./components/InfoPage');
-
-// ── Демо-ассистент ──
-// Демо-ассистент: сайт сам показывает продукт, который студия продаёт.
-// Заменяет плавающую Telegram-кнопку - Telegram живёт внутри чата.
-const loadChatWidget = () => import('./components/ChatWidget');
-
-const AboutUs         = lazy(loadAboutUs);
-const ContactForm     = lazy(loadContactForm);
-const Footer          = lazy(loadFooter);
-const PrivacyPolicy   = lazy(loadPrivacyPolicy);
-const FullPortfolio   = lazy(loadFullPortfolio);
-const Consent         = lazy(loadConsent);
-const Blog            = lazy(loadBlog);
-const CookieBanner    = lazy(loadCookieBanner);
-const Problems        = lazy(loadProblems);
-const ServicesSystems = lazy(loadServicesSystems);
-const Cases           = lazy(loadCases);
-const Training        = lazy(loadTraining);
-const FaqSection      = lazy(loadFaqSection);
-const ServicePage     = lazy(loadServicePage);
-const VideoProduction = lazy(loadVideoProduction);
-const DevelopersVideo = lazy(loadDevelopersVideo);
-const InfoPage        = lazy(loadInfoPage);
-const ChatWidget      = lazy(loadChatWidget);
 
 const SectionFallback = () => (
   <div style={{ padding: '80px 0', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
@@ -68,6 +21,27 @@ const SectionFallback = () => (
     />
   </div>
 );
+
+// Части страниц, которые грузятся отдельными файлами (см. lib/lazyPart.js).
+// Второй аргумент - что показать, пока файл качается.
+const AboutUs = lazyPart(() => import('./components/AboutUs'), <SectionFallback />);
+const ContactForm = lazyPart(() => import('./components/ContactForm'), <SectionFallback />);
+const Footer = lazyPart(() => import('./components/Footer'));
+const PrivacyPolicy = lazyPart(() => import('./components/PrivacyPolicy'), <SectionFallback />);
+const FullPortfolio = lazyPart(() => import('./components/FullPortfolio'), <SectionFallback />);
+const Consent = lazyPart(() => import('./components/Consent'), <SectionFallback />);
+const Blog = lazyPart(() => import('./components/Blog'), <SectionFallback />);
+const CookieBanner = lazyPart(() => import('./components/CookieBanner'));
+const Problems = lazyPart(() => import('./components/Problems'), <SectionFallback />);
+const ServicesSystems = lazyPart(() => import('./components/ServicesSystems'), <SectionFallback />);
+const Cases = lazyPart(() => import('./components/Cases'), <SectionFallback />);
+const Training = lazyPart(() => import('./components/Training'));
+const FaqSection = lazyPart(() => import('./components/FaqSection'), <SectionFallback />);
+const ServicePage = lazyPart(() => import('./components/ServicePage'), <SectionFallback />);
+const VideoProduction = lazyPart(() => import('./components/VideoProduction'), <SectionFallback />);
+const DevelopersVideo = lazyPart(() => import('./components/DevelopersVideo'), <SectionFallback />);
+const InfoPage = lazyPart(() => import('./components/InfoPage'), <SectionFallback />);
+const ChatWidget = lazyPart(() => import('./components/ChatWidget'));
 
 const NotificationContext = createContext();
 
@@ -121,7 +95,7 @@ const SuccessModal = ({ isVisible, onClose }) => {
           fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 800,
           letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 14, margin: 0,
         }}>
-          {en ? 'Request received.' : 'Заявка принята.'} <span style={{ color: 'var(--accent)', fontStyle: 'italic', fontWeight: 300 }}>{en ? 'Thank you!' : 'Спасибо!'}</span>
+          {en ? 'Request received. ' : 'Заявка принята. '}<span style={{ color: 'var(--accent)', fontStyle: 'italic', fontWeight: 300 }}>{en ? 'Thank you!' : 'Спасибо!'}</span>
         </h2>
         <p style={{ fontSize: 15, color: 'var(--fg-2)', lineHeight: 1.55, marginTop: 14, marginBottom: 24 }}>
           {en
@@ -173,7 +147,7 @@ const InfoNotification = ({ isVisible, onClose }) => {
           fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 800,
           letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 14, margin: 0,
         }}>
-          {en ? 'Send a' : 'Оставьте'} <span style={{ color: 'var(--accent)', fontStyle: 'italic', fontWeight: 300 }}>{en ? 'request' : 'заявку'}</span>
+          {en ? 'Send a ' : 'Оставьте '}<span style={{ color: 'var(--accent)', fontStyle: 'italic', fontWeight: 300 }}>{en ? 'request' : 'заявку'}</span>
         </h2>
         <p style={{ fontSize: 15, color: 'var(--fg-2)', lineHeight: 1.55, marginTop: 14, marginBottom: 24 }}>
           {en
@@ -259,41 +233,39 @@ const getBlogSlugFromUrl = () => {
 };
 
 // ── Прогрев ленивых чанков перед гидратацией ────────────────────────────
-// Страницы отдаются предзарендеренными: в HTML уже лежит готовая разметка
-// всех секций. Но React.lazy при гидратации сначала показал бы заглушку
-// Suspense - разметка не совпадала бы с серверной, React ругался ошибками
-// #418/#423 и выбрасывал готовый HTML, перерисовывая страницу с нуля.
-// Поэтому перед hydrateRoot дожидаемся чанков, которые нужны этому маршруту.
-// Для пользователя это незаметно: предзарендеренная страница уже на экране.
+// Страницы отдаются предзарендеренными: в HTML уже лежит готовая разметка.
+// Чтобы React принял её, а не перерисовал заново, первый рендер должен дать
+// то же самое, поэтому перед hydrateRoot ждём файлы, нужные этому маршруту.
+// Для пользователя это незаметно: готовая страница уже на экране.
 export const preloadRouteChunks = () => {
   const page = getPageFromUrl();
 
   // Общее для всех страниц
-  const chunks = [loadFooter(), loadCookieBanner(), loadChatWidget()];
+  const chunks = [Footer.preload(), CookieBanner.preload(), ChatWidget.preload()];
 
   if (page === 'main') {
     chunks.push(
-      loadProblems(), loadServicesSystems(),
-      loadTraining(), loadCases(), loadAboutUs(),
-      loadFaqSection(),
-      loadContactForm()
+      Problems.preload(), ServicesSystems.preload(),
+      Training.preload(), Cases.preload(), AboutUs.preload(),
+      FaqSection.preload(),
+      ContactForm.preload()
     );
   } else if (page === 'service') {
-    chunks.push(loadServicePage());
+    chunks.push(ServicePage.preload());
   } else if (page === 'video') {
-    chunks.push(loadVideoProduction());
+    chunks.push(VideoProduction.preload());
   } else if (page === 'info') {
-    chunks.push(loadInfoPage());
+    chunks.push(InfoPage.preload());
   } else if (page === 'developers') {
-    chunks.push(loadDevelopersVideo());
+    chunks.push(DevelopersVideo.preload());
   } else if (page === 'works') {
-    chunks.push(loadFullPortfolio());
+    chunks.push(FullPortfolio.preload());
   } else if (page === 'blog') {
-    chunks.push(loadBlog());
+    chunks.push(Blog.preload());
   } else if (page === 'privacy') {
-    chunks.push(loadPrivacyPolicy());
+    chunks.push(PrivacyPolicy.preload());
   } else if (page === 'consent') {
-    chunks.push(loadConsent());
+    chunks.push(Consent.preload());
   }
 
   // Один упавший чанк не должен блокировать гидратацию целиком
@@ -527,56 +499,56 @@ function App() {
             поисковых и ИИ-агентов, которые ищут основной контент по
             семантике, а не по классам. Раньше <main> был только у главной. */}
         {showPrivacyPolicy ? (
-          <Suspense fallback={<SectionFallback />}>
+          <>
             <main><PrivacyPolicy onBack={hidePrivacy} /></main>
-          </Suspense>
+          </>
         ) : showConsentPage ? (
-          <Suspense fallback={<SectionFallback />}>
+          <>
             <main><Consent onBack={hideConsent} /></main>
-          </Suspense>
+          </>
         ) : showFullPortfolio ? (
-          <Suspense fallback={<SectionFallback />}>
+          <>
             <div className="theme-dark"><main><FullPortfolio onBack={hideAllPortfolio} /></main></div>
-          </Suspense>
+          </>
         ) : showVideoPage ? (
-          <Suspense fallback={<SectionFallback />}>
+          <>
             {/* vp-theme: янтарная палитра направления «AI-контент» - вместе с футером */}
             <div className="vp-theme">
               <main><VideoProduction /></main>
               <Footer />
             </div>
-          </Suspense>
+          </>
         ) : showInfoPage ? (
-          <Suspense fallback={<SectionFallback />}>
+          <>
             <div className="vp-theme">
               <main><InfoPage slug={stripLocale(window.location.pathname).slice(1)} /></main>
               <Footer />
             </div>
-          </Suspense>
+          </>
         ) : showDevelopers ? (
-          <Suspense fallback={<SectionFallback />}>
+          <>
             <div className="vp-theme">
               <main><DevelopersVideo /></main>
               <Footer />
             </div>
-          </Suspense>
+          </>
         ) : showServicePage ? (
-          <Suspense fallback={<SectionFallback />}>
+          <>
             {/* Общая шапка и на страницах услуг, как в макете mock-auto:
                 человек видит меню и кнопку «Связаться», а не только «назад» */}
             <Header />
             <main><ServicePage slug={serviceSlug} /></main>
             <Footer />
-          </Suspense>
+          </>
         ) : showBlogPage ? (
-          <Suspense fallback={<SectionFallback />}>
+          <>
             <main><Blog
               slug={blogSlug}
               onBack={hideBlog}
               onOpenPost={openBlogPost}
               onBackToList={backToBlogList}
             /></main>
-          </Suspense>
+          </>
         ) : (
           <>
             <a
@@ -603,25 +575,23 @@ function App() {
                   призывы, шаги подхода и интеграции: короче и плотнее, как
                   страница автоматизации. Компоненты остались в проекте. */}
               <Hero />
-              <Suspense fallback={<SectionFallback />}><Problems /></Suspense>
-              <Suspense fallback={<SectionFallback />}><ServicesSystems /></Suspense>
+              <Problems />
+              <ServicesSystems />
               {/* Обучение идёт сразу за услугами: человек только что прочитал,
                   что мы строим системы, и здесь узнаёт про второй путь. */}
-              <Suspense fallback={null}><Training /></Suspense>
-              <Suspense fallback={<SectionFallback />}><Cases /></Suspense>
-              <Suspense fallback={<SectionFallback />}><AboutUs /></Suspense>
-              <Suspense fallback={<SectionFallback />}><FaqSection /></Suspense>
-              <Suspense fallback={<SectionFallback />}><ContactForm /></Suspense>
+              <Training />
+              <Cases />
+              <AboutUs />
+              <FaqSection />
+              <ContactForm />
             </main>
-            <Suspense fallback={null}><Footer /></Suspense>
+            <Footer />
           </>
         )}
         <InfoNotification isVisible={showInfoNotification} onClose={hide} />
         <SuccessModal isVisible={showSuccessModal} onClose={hideSuccess} />
-        <Suspense fallback={null}><ChatWidget /></Suspense>
-        <Suspense fallback={null}>
-          <CookieBanner onPrivacyClick={showPrivacy} />
-        </Suspense>
+        <ChatWidget />
+        <CookieBanner onPrivacyClick={showPrivacy} />
       </div>
     </NotificationContext.Provider>
    </LocaleContext.Provider>

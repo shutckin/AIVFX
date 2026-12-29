@@ -176,7 +176,7 @@ const DevelopersVideo = () => {
             {DEV_LAW.items.map((text) => <li key={text}>{text}</li>)}
           </ul>
           <a className="dv-law-more" href={DEV_LAW.moreHref}>
-            {DEV_LAW.more} <span aria-hidden="true">→</span>
+            {`${DEV_LAW.more} `}<span aria-hidden="true">→</span>
           </a>
         </section>
 

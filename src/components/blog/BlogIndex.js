@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BLOG_POSTS } from '../../data/blog-posts';
 import { BLOG_POSTS_EN } from '../../data/blog-posts-en';
 import { useLocale, localizedHref } from '../../i18n';
@@ -48,6 +48,10 @@ const minutes = (post) => {
 const Card = ({ post, onOpenPost, lead, locale, en }) => {
   const Title = lead ? 'h2' : 'h3';
   const updated = post.dateModified && post.dateModified !== post.date;
+  // «Новое» зависит от сегодняшнего дня, а готовая страница собрана раньше:
+  // ставим метку после загрузки, иначе разметка разойдётся (ошибка #418)
+  const [fresh, setFresh] = useState(false);
+  useEffect(() => setFresh(isNew(post)), [post]);
   return (
     <a
       href={localizedHref(`/blog/${post.slug}/`, locale)}
@@ -73,7 +77,7 @@ const Card = ({ post, onOpenPost, lead, locale, en }) => {
           <span>
             {updated ? `${en ? 'upd. ' : 'обн. '}${shortDate(post.dateModified, en)}` : shortDate(post.date, en)}
           </span>
-          {isNew(post) && <span className="blogx-fresh">{en ? 'New' : 'Новое'}</span>}
+          {fresh && <span className="blogx-fresh">{en ? 'New' : 'Новое'}</span>}
         </span>
       </div>
     </a>

@@ -106,6 +106,12 @@ async function main() {
       page.on('request', (req) => (
         /mc\.yandex\.(ru|com)/.test(req.url()) ? req.abort() : req.continue()
       ));
+      // Язык браузера одинаковый на любом компьютере: по нему поле телефона
+      // выбирает страну, и русский Mac запекал в английские страницы «RU +7»
+      await page.evaluateOnNewDocument(() => {
+        Object.defineProperty(navigator, 'language', { get: () => 'en-US' });
+        Object.defineProperty(navigator, 'languages', { get: () => ['en-US'] });
+      });
       await page.goto(url, { waitUntil: 'networkidle0', timeout: 60000 });
       // Дополнительная пауза для lazy-загрузки секций
       await new Promise(r => setTimeout(r, SETTLE_MS));
@@ -136,6 +142,8 @@ async function main() {
         // 3. Чат-лаунчер всплывает по таймеру/скроллу - снимаем видимость
         document.querySelectorAll('.chat-launcher.is-visible')
           .forEach((el) => el.classList.remove('is-visible'));
+        // Метка «Новое» в списке статей: ставится после загрузки по дате
+        document.querySelectorAll('.blogx-fresh').forEach((el) => el.remove());
         // 4. Тег загрузки Метрики, который вставил её же код из index.html.
         //    В готовом HTML он лишний: код счётчика в конце страницы сам
         //    вставляет этот тег у посетителя, а запечённая копия грузит
