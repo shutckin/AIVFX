@@ -73,6 +73,17 @@ const EN_BLOG_SLUGS = (() => {
 
 const translated = (slug) => EN_BLOG_SLUGS.has(slug);
 
+// По этому же списку переключатель языка в браузере гасит кнопку EN.
+// Разойдётся с настоящими переводами - кнопка поведёт на 404.
+const ruOnlyListed = require('../src/data/ru-only-posts.json');
+const listDrift = [
+  ...BLOG_SLUGS.filter((s) => !translated(s) && !ruOnlyListed.includes(s)).map((s) => `добавить ${s}`),
+  ...ruOnlyListed.filter((s) => translated(s) || !BLOG_SLUGS.includes(s)).map((s) => `убрать ${s}`),
+];
+if (listDrift.length) {
+  throw new Error(`Поправьте src/data/ru-only-posts.json: ${listDrift.join(', ')}`);
+}
+
 // Страницы услуг, которые существуют только по-русски.
 //
 // Обучение и консультации проводятся голосом и только на русском, поэтому

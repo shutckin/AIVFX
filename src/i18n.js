@@ -11,6 +11,7 @@
 // рендерится правильный язык без мерцания.
 // ─────────────────────────────────────────────────────────────────────────
 import { createContext, useContext } from 'react';
+import RU_ONLY_POSTS from './data/ru-only-posts.json';
 
 export const LOCALES = ['ru', 'en'];
 export const DEFAULT_LOCALE = 'ru';
@@ -58,8 +59,13 @@ export const pick = (locale, obj) => {
 // намеренно (см. RU_ONLY в scripts/site-routes.js). Переключатель языка
 // показывает EN, но не даёт на них перейти: ссылка вела бы на страницу,
 // которой не существует.
+//
+// Статьи без перевода перечислены в data/ru-only-posts.json: тянуть сюда
+// тексты всего блога ради списка нельзя. Список сверяет scripts/site-routes.js,
+// с расхождением сборка не пройдёт.
 export const isRuOnly = (logicalPath) => (
-  /^\/services\/obuchenie-/.test(logicalPath)
+  RU_ONLY_POSTS.some((slug) => logicalPath === `/blog/${slug}`)
+  || /^\/services\/obuchenie-/.test(logicalPath)
   || logicalPath === '/privacy'
   || logicalPath === '/consent'
   || logicalPath === '/video-production/zastroyshchikam'

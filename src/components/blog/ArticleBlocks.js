@@ -48,24 +48,30 @@ export const renderRich = (text, locale) => {
 export const headingId = (text) => String(text).toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '-').replace(/^-|-$/g, '');
 
 // Список тарифов: каждый пункт вида «**Название** - цена. Описание», и хотя
-// бы у одного цена числом. Списки «**Задача** - модель» под это не подходят
+// бы у одного названа сумма в валюте. Списки «**Задача** - модель» под это не подходят
 // и рисуются обычным списком.
+//
+// Цена кончается на точке с пробелом. Точка внутри ссылки или числа
+// («[Seedance 2.6](/blog/…)», «8.80») её не обрывает.
+const TIER = /^\*\*([^*]+)\*\*\s*-\s*((?:\[[^\]]+\]\([^)]+\)|[^.[]|\.(?=\S))+)\.(?:\s+(.*))?$/s;
 const splitTier = (it) => {
-  const m = it.match(/^\*\*([^*]+)\*\*\s*-\s*([^.]+)\.\s*(.*)$/s);
+  const m = it.match(TIER);
   if (!m) return null;
   // «12 долларов в месяц при оплате за год, около 15 при помесячной» -> 12 $ и пояснение
-  const d = m[2].match(/^(\d+)\s*(?:доллар[а-я]*|dollars?|\$)\s*(.*)$/i);
+  const d = m[2].match(/^(\d+(?:[.,]\d+)?)\s*(?:доллар[а-я]*|dollars?|\$)\s*(.*)$/i)
+    || m[2].match(/^\$(\d+(?:[.,]\d+)?)\s*(.*)$/);
   if (d) return { name: m[1], price: `${d[1]} $`, note: d[2], rest: m[3] };
-  const e = m[2].match(/^(\d+)\s*(?:евро|euros?|€)\s*(.*)$/i);
+  const e = m[2].match(/^(\d+(?:[.,]\d+)?)\s*(?:евро|euros?|€)\s*(.*)$/i);
   if (e) return { name: m[1], price: `${e[1]} €`, note: e[2], rest: m[3] };
   const c = m[2].split(':');
   const custom = c.length > 1;
   return { name: m[1], price: custom ? null : m[2], note: custom ? c.slice(1).join(':').trim() : '', rest: m[3] };
 };
+const MONEY = /\d\s*(?:\$|€|₽|доллар|евро|руб|dollar|euro)|[$€₽]\s*\d/i;
 const isTierList = (items) => {
   if (items.length < 3) return false;
   const parsed = items.map(splitTier);
-  return parsed.every(Boolean) && parsed.some((t) => t.price && /\d/.test(t.price));
+  return parsed.every(Boolean) && parsed.some((t) => t.price && MONEY.test(t.price));
 };
 
 const Tiers = ({ items, locale }) => (
@@ -76,8 +82,8 @@ const Tiers = ({ items, locale }) => (
         <div className="art-tier" key={i}>
           <div className="art-tier-name">{t.name}</div>
           <div className="art-tier-price">
-            {t.price || (locale === 'en' ? 'On request' : 'По запросу')}
-            {t.note && <small>{t.note}</small>}
+            {t.price ? renderRich(t.price, locale) : (locale === 'en' ? 'On request' : 'По запросу')}
+            {t.note && <small>{renderRich(t.note, locale)}</small>}
           </div>
           {t.rest && <p>{renderRich(t.rest, locale)}</p>}
         </div>

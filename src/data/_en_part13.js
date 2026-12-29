@@ -45,7 +45,7 @@ const PART_13 = [
         '**Syntx added MiniMax.** In January its absence was a minus. Now Hailuo MiniMax is there, unlimited on Ultra Elite.',
         '**Midjourney is not listed on the Syntx site.** In January it cost one token per generation, as of September it is gone from the models page. If it matters, check the bot before paying.',
         '**Syntx spread its text models across the plans.** Elite used to include unlimited GPT 5.2 and Claude Opus. Now Claude Sonnet 5 and Gemini 3.1 Pro are unlimited only on Ultra Elite, Elite gets GPT 5.6 Luna and Gemini 3.5 Flash.',
-        '**Model versions moved on in both.** Kling 2.6 became Kling 3.0, Seedance 2.0 became Seedance 2.5, Nano Banana 2 appeared next to Nano Banana Pro, and Syntx added Seedream 5 Pro and FLUX 3 Video.',
+        '**Model versions moved on in both.** Kling 2.6 became Kling 3.0 (Kling 4.0 followed in October), Seedance 2.0 became Seedance 2.5 (Seedance 2.6 followed in December), Nano Banana 2 appeared next to Nano Banana Pro, and Syntx added Seedream 5 Pro and FLUX 3 Video.',
       ] },
 
       { type: 'h2', text: 'Higgsfield plans as of September 2026' },

@@ -192,7 +192,7 @@ const PART_1 = [
     coverPrompt: 'five identical twin men stand in a police lineup room against a height chart, each dressed differently: cowboy, punk, businessman, astronaut, monk, deadpan faces, harsh fluorescent light',
     coverCaption: 'Five models in one lineup: the same prompt, different character. Compared by motion, sound, price and access from Russia.',
     date: '2026-05-20',
-    dateModified: '2026-09-04',
+    dateModified: '2026-12-29',
     readingTime: '11 min',
     partner: 'syntx',
     excerpt:
@@ -210,9 +210,10 @@ const PART_1 = [
         'Price and generation speed.',
       ]},
 
-      { type: 'image', src: '/blog-images/kling-gayd.jpg', alt: 'Official website of the Kling neural network', caption: 'Kling 3.0 - one of the leaders in movement realism', source: 'klingai.com' },
+      { type: 'image', src: '/blog-images/kling-gayd.jpg', alt: 'Official website of the Kling neural network', caption: 'Kling - one of the leaders in movement realism', source: 'klingai.com' },
       { type: 'h2', text: 'Kling - the king of realistic physics' },
       { type: 'p', text: 'Kling (from China\'s Kuaishou) produces some of the most convincing movement: water flows like water, fabric flutters naturally, people move without "rubbery" joints. It is strong in image-to-video - bringing ready-made frames to life. The downside is that it sometimes "adds" extra details and handles complex camera movements worse.' },
+      { type: 'p', text: '**Update, 29 December 2026.** Kling 4.0 came out in October: up to 30 seconds per generation, up to 4K, stereo sound, up to 15 references. Kling 4.5, with clips up to 45 seconds, is still in Preview. More in the [Kling guide](/blog/kling-gayd/). In December ByteDance also updated Seedance to version 2.6.' },
       { type: 'p', text: '**When to choose it:** realistic product clips, scenes with people, the dynamics of liquids and fabrics.' },
 
       { type: 'h2', text: 'Runway - cinematic and artistic' },
@@ -228,7 +229,7 @@ const PART_1 = [
       { type: 'p', text: 'The newest model on the list: released on 31 July 2026, with open weights two days later. One network understands text, images, video and audio and returns a 5 to 15 second clip in native 2K with synchronous stereo sound. Up to nine images, three videos and three audio clips can be passed as references for character, style, motion and voice, which makes it one of the most controllable options right now. Weak points: the 15-second ceiling and the fact that aggregators are still adding it. Full breakdown in our [separate guide](/blog/minimax-h3-hailuo-gayd/).' },
       { type: 'p', text: '**When to choose it:** short clips with an exact character reference, scenes with sound where character consistency matters.' },
       { type: 'h2', text: 'Sora - shut down' },
-      { type: 'p', text: 'Earlier versions of this comparison listed Sora as the model for long coherent scenes. In spring 2026 OpenAI shut it down: the site and app went offline on 26 April, the API ends on 24 September. Long scenes are now a job for Seedance in long mode. [What happened to Sora and what replaces it](/blog/sora-2-v-rossii/).' },
+      { type: 'p', text: 'Earlier versions of this comparison listed Sora as the model for long coherent scenes. In spring 2026 OpenAI shut it down: the site and app went offline on 26 April, the API followed on 24 September. Long scenes are now a job for Seedance in long mode. [What happened to Sora and what replaces it](/blog/sora-2-v-rossii/).' },
 
       { type: 'h2', text: 'Seedance - dynamics and speed' },
       { type: 'p', text: 'Seedance (ByteDance) handles dynamic scenes, movement, and fast action well, while generating relatively quickly. It is convenient for a large volume of content for social media.' },

@@ -13,7 +13,7 @@ const PART_6 = [
     coverPrompt: 'backstage before a K-pop show: a young idol with lavender hair in front of a mirror framed by warm bulbs, a stylist adjusts his collar, racks of stage costumes behind, candid documentary moment',
     coverCaption: 'An anchor frame for Seedance: two people, a live gesture and a lot of small motion behind them. Scenes like this show whether a model keeps hands and faces stable in motion.',
     date: '2026-08-30',
-    dateModified: '2026-11-02',
+    dateModified: '2026-12-29',
     readingTime: '11 min',
     related: ['seedance-besplatno', 'sravnenie-neyrosetey-dlya-video', 'agregatory-ai-servisov'],
     partner: 'syntx',
@@ -21,6 +21,7 @@ const PART_6 = [
       'In late July 2026 Seedance 2.5 replaced 2.0 as the default model. The headline change is length: up to thirty seconds per generation plus two extensions. What that gives you in practice, and where the model still trips up.',
     content: [
       { type: 'p', text: 'Seedance is a video model from ByteDance, the same people behind TikTok. Version 2.0 arrived in February 2026 and quickly climbed the rankings; in late July it was succeeded by 2.5. At the sellers the switch was quiet: the default model simply became the new one.' },
+      { type: 'p', text: '**Update, 29 December 2026.** On 16 December ByteDance released Seedance 2.6: the length is the same, editing and extending a finished clip got stronger, and there is 4K. Below is the guide to version 2.5.' },
 { type: 'p', text: 'If your question is not "what can it do" but "where to try it free, is there an unlimited plan, what it costs and why it cannot be downloaded", that is in a separate article: [Seedance 2.5 free and unlimited](/blog/seedance-besplatno/).' },
       { type: 'p', text: 'Let us look at what actually changed, because the list of new features looks impressive while in practice two items on it do the work.' },
 
